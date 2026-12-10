@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Futuro · Tutoría 4.º ESO</title>
+<style>
+:root{--a:#7c3aed;--b:#06d6a0;--c:#ff6b9d;--d:#ffd166;--e:#118ab2;--ink:#1d1b3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;color:var(--ink);background:linear-gradient(160deg,#e6e0ff,#ffe3ee 50%,#d9fff3) fixed;min-height:100vh}
+.w{max-width:900px;margin:0 auto;padding:14px 14px 70px}
+.top{position:sticky;top:0;z-index:5;background:#ffffffee;backdrop-filter:blur(6px);border-radius:0 0 20px 20px;padding:10px 16px;box-shadow:0 4px 14px #7c3aed33;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{margin:0;font-size:1.2rem;color:var(--a);flex:1}
+.xp{background:var(--d);border-radius:20px;padding:4px 14px;font-weight:bold}
+.lv{background:var(--a);color:#fff;border-radius:20px;padding:4px 14px;font-weight:bold}
+.prog{flex-basis:100%;height:10px;background:#e0dcf7;border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--c));transition:width .6s}
+.badges{display:flex;gap:6px;flex-basis:100%;flex-wrap:wrap}
+.bd{font-size:1.4rem;filter:grayscale(1) opacity(.3);transition:.5s}.bd.on{filter:none;transform:scale(1.25)}
+.s{display:none}.s.on{display:block;animation:pop .45s}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.p{background:#fff;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 10px 28px #7c3aed22}
+h2{margin:0 0 6px;color:var(--a)}h3{margin:14px 0 6px}
+.nt{font-size:.92rem;opacity:.75;margin:4px 0 10px}
+button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:11px 24px;cursor:pointer;margin:6px 6px 0 0;transition:.2s}
+.pri{background:linear-gradient(90deg,var(--a),var(--c));color:#fff}.pri:hover{transform:scale(1.06)}.pri:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.sec{background:#ebe7fb;color:var(--ink)}
+.card{background:linear-gradient(135deg,#fff,#f4efff);border:3px solid var(--a);border-radius:24px;padding:30px 20px;text-align:center;font-size:1.3rem;margin:14px auto;max-width:460px;box-shadow:0 8px 20px #7c3aed33;animation:pop .35s}
+.card .em{font-size:3.4rem;display:block;margin-bottom:6px}
+.three{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.g1{background:#06d6a0}.g2{background:#ffd166;color:var(--ink)}.g3{background:#ef476f;color:#fff}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1/1;perspective:600px;cursor:pointer}
+.mc div{width:100%;height:100%;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.8rem;padding:4px;transition:transform .5s;backface-visibility:hidden;position:absolute;inset:0}
+.mc{position:relative}
+.mc .f{background:linear-gradient(135deg,var(--a),var(--c));color:#fff;font-size:2rem}
+.mc .bk{background:#fff;border:3px solid var(--e);transform:rotateY(180deg)}
+.mc.o .f{transform:rotateY(180deg)}.mc.o .bk{transform:rotateY(0)}
+.mc.m .bk{background:#d8ffef;border-color:var(--b)}
+.opt{display:block;border:2px solid #e3defa;border-radius:14px;padding:10px 14px;margin:7px 0;cursor:pointer;background:#fbfaff}
+.opt:hover{border-color:var(--a)}.opt.sel{background:#ece4ff;border-color:var(--a)}
+.opt.ok{background:#d8ffef;border-color:var(--b)}.opt.ko{background:#ffe0e8;border-color:#ef476f}
+.sl{margin:12px 0}.lab{display:flex;justify-content:space-between;font-size:.92rem}input[type=range]{width:100%;accent-color:var(--a)}
+.ana{display:flex;gap:6px;justify-content:center;margin:10px 0}.ana span{width:42px;height:46px;border:2px solid var(--a);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:bold;background:#f4efff;cursor:pointer}
+input[type=text]{width:100%;font-size:1.2rem;padding:10px;border:3px solid var(--a);border-radius:14px;text-align:center;text-transform:uppercase;font-family:inherit}
+.msg{font-weight:bold;min-height:1.4em;margin-top:8px}.good{color:#058c42}.bad{color:#d00}
+.code{font-size:3rem;font-weight:bold;letter-spacing:10px;color:var(--a);text-align:center}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0}.nm{width:120px;font-size:.9rem}.tr{flex:1;background:#eee;border-radius:10px;height:16px;overflow:hidden}.tr i{display:block;height:100%;border-radius:10px}
+.route{border-left:8px solid var(--a);background:#fbfaff;border-radius:16px;padding:12px 16px;margin:12px 0}
+.chip{display:inline-block;background:#ece4ff;border-radius:14px;padding:3px 11px;margin:3px 3px 3px 0;font-size:.88rem}
+.why{font-style:italic;color:#4b4b6b}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.pill{background:#e8fff7;border-radius:14px;padding:12px}
+.warn{background:#fff6dc;border-radius:12px;padding:10px 14px;font-size:.9rem}
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.cf span{position:absolute;top:-30px;font-size:1.7rem;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.pt{position:fixed;right:20px;bottom:20px;background:var(--b);color:#fff;font-weight:bold;border-radius:20px;padding:8px 18px;opacity:0;transition:.4s;z-index:8}.pt.on{opacity:1}
+@media print{.top,.noprint{display:none!important}body{background:#fff}.s{display:none}#res{display:block!important}}
+</style></head><body><div class="w">
+<div class="top"><h1>🚀 Misión Futuro</h1><span class="lv" id="lv">Nivel 1 · Novato/a</span><span class="xp">⭐ <b id="xp">0</b> XP</span>
+<div class="prog"><i id="pg"></i></div><div class="badges" id="bds"></div></div>
+<div id="app"></div></div><div class="cf" id="cf"></div><div class="pt" id="pt"></div>
+<script>
+const T={R:{n:"Hacedor/a",f:"Realista",c:"#e17055"},I:{n:"Investigador/a",f:"Investigador",c:"#118ab2"},A:{n:"Creador/a",f:"Artístico",c:"#e84393"},S:{n:"Cuidador/a",f:"Social",c:"#06d6a0"},E:{n:"Impulsor/a",f:"Emprendedor",c:"#ffb703"},C:{n:"Organizador/a",f:"Convencional",c:"#7c3aed"}};
+const PATH={R:{b:"Bachillerato de Ciencias y Tecnología (vía ingeniería) o FP práctica",fp:["Mantenimiento y Servicios a la Producción","Electricidad y Electrónica","Edificación y Obra Civil","Agraria","Actividades Físicas y Deportivas"],j:["Técnico/a de mantenimiento","Electricista","Técnico/a agrario","Entrenador/a deportivo"],r:"Desmonta o arregla un objeto sencillo con un adulto y observa cuánto disfrutas."},
+I:{b:"Bachillerato de Ciencias (vía Salud o Ingeniería)",fp:["Sanidad (laboratorio)","Informática y Comunicaciones","Química"],j:["Investigador/a","Ingeniero/a","Programador/a","Analista de datos"],r:"Haz un curso gratuito de introducción a programación o ciencia de datos."},
+A:{b:"Bachillerato de Artes o de Humanidades",fp:["Imagen y Sonido","Artes Gráficas","Diseño y Comunicación visual"],j:["Diseñador/a gráfico/a","Animador/a 3D","Arquitecto/a","Músico/a o productor/a"],r:"Crea una mini-obra (cartel, canción, vídeo de 30 s) y enséñasela a alguien."},
+S:{b:"Bachillerato de Humanidades y Ciencias Sociales o de Ciencias (Salud)",fp:["Sanidad","Servicios Socioculturales y a la Comunidad"],j:["Maestro/a","Enfermero/a","Psicólogo/a","Trabajador/a social"],r:"Entrevista a alguien que enseñe o cuide y pregúntale lo mejor y lo más difícil."},
+E:{b:"Bachillerato de Humanidades y Ciencias Sociales (Ciencias Sociales)",fp:["Comercio y Marketing","Administración y Gestión","Hostelería y Turismo"],j:["Empresario/a","Comercial o marketing","Director/a de proyectos","Gestor/a de eventos"],r:"Monta un mini-proyecto (vender algo, organizar un torneo) y calcula costes y beneficios."},
+C:{b:"Bachillerato de Ciencias Sociales o de Ciencias (según interés)",fp:["Administración y Gestión","Informática y Comunicaciones (sistemas)","Logística y gestión"],j:["Contable","Administrativo/a","Auditor/a","Técnico/a de calidad"],r:"Organiza el presupuesto o calendario de algo real (un viaje, un torneo)."}};
+const SORT=[["🔧","Reparar una bici o un aparato","R"],["🔬","Hacer un experimento y sacar conclusiones","I"],["🎸","Componer o tocar música","A"],["🧑‍🏫","Explicar algo a un compañero","S"],["🛍️","Vender un producto con tu estilo","E"],["📅","Planificar un calendario de estudio","C"],["🌱","Cuidar un huerto o animales","R"],["💻","Programar un juego sencillo","I"],["🎬","Grabar y editar un vídeo","A"],["❤️","Acompañar a alguien que lo necesita","S"],["🏆","Organizar un torneo del instituto","E"],["📑","Clasificar y archivar documentos","C"]];
+const MEM=[["🧑‍🔬","Científico/a","Investiga y descubre","I"],["🛠️","Técnico/a de mantenimiento","Repara y pone a punto","R"],["🎨","Diseñador/a","Crea imágenes y productos","A"],["🩺","Enfermero/a","Cuida la salud","S"],["📣","Director/a comercial","Lidera ventas y equipos","E"],["📊","Contable","Controla cuentas y datos","C"]];
+const VF=[["Con una FP de Grado Medio ya no puedo acceder nunca a un Grado Superior.",false,"Falso: desde Grado Medio se puede acceder a Grado Superior."],["Los ciclos de Grado Medio duran 2 años (2.000 horas).",true,"Verdadero."],["Para entrar en un Grado Medio se necesita el título de la ESO u otro que lo permita.",true,"Verdadero: se necesita el título de la ESO o el de Técnico Básico."],["Es buena idea elegir estudios solo porque los eligen mis amigos.",false,"Falso: las decisiones deben basarse en intereses, capacidades y objetivos personales."],["El Bachillerato tiene modalidades distintas, como Ciencias y Tecnología, Humanidades y Ciencias Sociales o Artes.",true,"Verdadero (los nombres pueden variar según la comunidad)."],["Tener un perfil mixto, con varios intereses, es raro y no sirve.",false,"Falso: casi todas las personas tienen intereses mezclados, y eso abre más opciones."]];
+const RUT=[["ESO → Bachillerato → Grado Superior",true],["ESO → FP Grado Medio → FP Grado Superior",true],["ESO → Bachillerato → Universidad",true],["ESO → FP Grado Medio → Mundo laboral",true],["ESO → Universidad directamente, sin Bachillerato ni FP",false]];
+const DIL=[["💼 Te ofrecen dos trabajos. ¿Cuál eliges?",[["Sueldo alto y tareas siempre iguales","C,E"],["Sueldo medio y mucha creatividad","A"],["Sueldo normal y ayudar a la gente cada día","S"],["Sueldo variable, pero decido yo mi proyecto","E"]]],
+["🏝️ Tu equipo gana un viaje. ¿Qué papel asumes?",[["Organizo horarios y presupuesto","C"],["Busco rutas curiosas y datos del lugar","I"],["Me encargo de que todos estén bien","S"],["Preparo fotos y vídeos del viaje","A"],["Preparo la ruta de montaña y el equipo","R"]]],
+["🚨 Algo falla en el instituto (WiFi caída). ¿Qué haces?",[["Investigo el problema paso a paso","I"],["Lo arreglo con mis manos si puedo","R"],["Coordino a la gente para solucionarlo","E"],["Calmo a los compañeros y busco ayuda","S"]]],
+["🎁 Tienes un día libre y 20 €. ¿En qué los inviertes?",[["Material para un proyecto creativo","A"],["Herramientas o un kit de montaje","R"],["Un libro o curso para aprender algo","I"],["Producto para revender","E"],["Guardarlos y apuntar mis gastos","C"]]]];
+const BADG=[["🧭","Explorador/a"],["🧠","Estratega"],["🔮","Mitos desmontados"],["🗺️","Cartógrafo/a"],["⚖️","Decisor/a"],["🎚️","Aprendiz único/a"],["🔓","Maestro/a"]];
+const sc={R:0,I:0,A:0,S:0,E:0,C:0},why={R:[],I:[],A:[],S:[],E:[],C:[]};
+let st=0,xp=0,sortI=0,sortLove=[],mem=[],flip=[],found=0,memPick=new Set(),vf=0,vfI=0,vfOk=0,rutSel=new Set(),dil=[],slv=[3,3,3],ana="",anaAns="";
+const app=document.getElementById('app');
+const bds=document.getElementById('bds');BADG.forEach(b=>bds.insertAdjacentHTML('beforeend',`<span class="bd" title="${b[1]}">${b[0]}</span>`));
+function add(t,p,l){sc[t]+=p;if(l&&why[t].length<3&&!why[t].includes(l))why[t].push(l)}
+function gain(n,msg){xp+=n;document.getElementById('xp').textContent=xp;const lv=xp>=300?["Nivel 4 · Maestro/a",4]:xp>=200?["Nivel 3 · Experto/a",3]:xp>=100?["Nivel 2 · Aventurero/a",2]:["Nivel 1 · Novato/a",1];document.getElementById('lv').textContent=lv[0];const p=document.getElementById('pt');p.textContent='+'+n+' XP '+(msg||'');p.classList.add('on');setTimeout(()=>p.classList.remove('on'),1400)}
+function badge(i){bds.children[i].classList.add('on')}
+function confetti(){const c=document.getElementById('cf');c.innerHTML='';for(let i=0;i<40;i++){const s=document.createElement('span');s.textContent=['🎉','✨','⭐','🧭','🚀'][i%5];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*1.5+'s';c.appendChild(s)}setTimeout(()=>c.innerHTML='',4500)}
+function go(n){st=n;document.getElementById('pg').style.width=(n/8*100)+'%';render();window.scrollTo({top:0,behavior:'smooth'})}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function render(){let h="";
+ if(st===0)h=`<div class="s on"><div class="p" style="text-align:center"><h2>🎮 ¡Bienvenido/a a Misión Futuro!</h2><p>Superarás <b>7 retos</b> con juegos, rompecabezas y dilemas. Ganarás XP e insignias, y al final desbloquearás tu <b>mapa personal</b> con caminos para explorar tu futuro académico y profesional.</p><p class="nt">No hay respuestas correctas en los retos de intereses: se trata de conocerte. Tus respuestas se quedan en tu dispositivo.</p><button class="pri" onclick="go(1)">▶ ¡Comenzar!</button></div></div>`;
+ if(st===1){const c=SORT[sortI];h=`<div class="s on"><div class="p" style="text-align:center"><h2>Reto 1 · Clasifica tus actividades</h2><div class="nt">Carta ${sortI+1} de ${SORT.length}. ¿Cuánto te va esta actividad?</div><div class="card"><span class="em">${c[0]}</span>${c[1]}</div><div class="three"><button class="g1" onclick="so(2)">😍 Me encanta</button><button class="g2" onclick="so(1)">🙂 Puede ser</button><button class="g3" onclick="so(0)">🙅 No es lo mío</button></div></div></div>`}
+ if(st===2){h=`<div class="s on"><div class="p"><h2>Reto 2 · Memoria de profesiones</h2><div class="nt">Encuentra las parejas: cada profesión con lo que hace. Parejas: <b id="fd">${found}</b>/6</div><div class="mem">${mem.map((m,i)=>`<div class="mc ${flip.includes(i)||m.m?'o':''} ${m.m?'m':''}" onclick="mf(${i})"><div class="f">❓</div><div class="bk">${m.tx}</div></div>`).join('')}</div>${found===6?memEnd():''}</div></div>`}
+ if(st===3){const q=VF[vfI];h=`<div class="s on"><div class="p"><h2>Reto 3 · Mitos y verdades</h2><div class="nt">Afirmación ${vfI+1} de ${VF.length}</div><div class="card" style="font-size:1.1rem">${q[0]}</div><div class="three"><button class="g1" onclick="vo(true)">✅ Verdadero</button><button class="g3" onclick="vo(false)">❌ Falso</button></div><div class="msg" id="vm"></div></div></div>`}
+ if(st===4){h=`<div class="s on"><div class="p"><h2>Reto 4 · El mapa de rutas</h2><div class="nt">Marca todas las rutas que sí son posibles después de 4.º de ESO (con el título).</div>${RUT.map((r,i)=>`<label class="opt ${rutSel.has(i)?'sel':''}" id="ru${i}" onclick="rt(${i})">${r[0]}</label>`).join('')}<div class="msg" id="rm"></div><button class="pri" onclick="rc()">Comprobar</button><button class="pri" id="rn" disabled onclick="go(5)">Siguiente ▶</button></div></div>`}
+ if(st===5){const i=dil.length;if(i<DIL.length){const q=DIL[i];h=`<div class="s on"><div class="p"><h2>Reto 5 · Dilemas del futuro</h2><div class="nt">Dilema ${i+1} de ${DIL.length}. Elige lo que harías de verdad.</div><div class="card" style="font-size:1.15rem">${q[0]}</div>${q[1].map((o,j)=>`<div class="opt" onclick="dl(${j})">${o[0]}</div>`).join('')}</div></div>`}else h=''}
+ if(st===6){h=`<div class="s on"><div class="p"><h2>Reto 6 · Tu laboratorio de aprendizaje</h2><div class="nt">Mueve los deslizadores. Son tendencias, no etiquetas.</div>${[["Aprendo mejor con…","Teoría y lectura","Práctica y proyectos"],["Prefiero estudiar…","Solo/a","En grupo"],["Me veo estudiando…","Pocos años más","Muchos años"]].map((s,k)=>`<div class="sl"><div class="lab"><span>${s[1]}</span><b>${s[0]}</b><span>${s[2]}</span></div><input type="range" min="1" max="5" value="${slv[k]}" oninput="slv[${k}]=+this.value"></div>`).join('')}<button class="pri" onclick="gain(25);badge(5);go(7)">Continuar ▶</button></div></div>`}
+ if(st===7){const word="BRUJULA";if(!ana)ana=shuffle([...word]).join('');h=`<div class="s on"><div class="p" style="text-align:center"><h2>Reto 7 · El enigma final</h2><p>Ordena las letras para desbloquear tu mapa. Pista: es lo que te ayuda a orientarte.</p><div class="ana">${[...ana].map(c=>`<span>${c}</span>`).join('')}</div><input type="text" id="an" placeholder="Escribe la palabra" autocomplete="off"><div class="msg" id="am"></div><button class="pri" onclick="ac()">Desbloquear 🔓</button></div></div>`}
+ if(st===8){h=`<div class="s on" id="res">${result()}</div>`}
+ app.innerHTML=h}
+function so(v){const c=SORT[sortI];if(v){add(c[2],v==2?2:1,c[1].toLowerCase())}sortI++;if(sortI>=SORT.length){gain(30,'¡Reto 1!');badge(0);mem=[];shuffle(MEM.flatMap((m,k)=>[{k,tx:`<span style="font-size:1.8rem">${m[0]}</span><br>${m[1]}`},{k,tx:m[2]}])).forEach(x=>mem.push(Object.assign(x,{m:false})));go(2)}else render()}
+function mf(i){if(mem[i].m||flip.includes(i)||flip.length>=2)return;flip.push(i);render();if(flip.length===2){const[a,b]=flip;setTimeout(()=>{if(mem[a].k===mem[b].k){mem[a].m=mem[b].m=true;found++;gain(5)}flip=[];render()},900)}}
+function memEnd(){return `<h3>🎯 ¿Cuáles te gustaría probar? (elige hasta 2)</h3>${MEM.map((m,k)=>`<label class="opt ${memPick.has(k)?'sel':''}" onclick="mp(${k})">${m[0]} ${m[1]}: ${m[2].toLowerCase()}</label>`).join('')}<button class="pri" ${memPick.size?'':'disabled'} onclick="me()">Siguiente ▶</button>`}
+function mp(k){if(memPick.has(k))memPick.delete(k);else if(memPick.size<2)memPick.add(k);render()}
+function me(){memPick.forEach(k=>add(MEM[k][3],3,MEM[k][1].toLowerCase()));gain(30);badge(1);go(3)}
+function vo(a){const q=VF[vfI],ok=a===q[1];if(ok){vfOk++;gain(10)}const m=document.getElementById('vm');m.className='msg '+(ok?'good':'bad');m.textContent=(ok?'¡Correcto! ':'Casi. ')+q[2];document.querySelectorAll('.three button').forEach(b=>b.disabled=true);setTimeout(()=>{vfI++;if(vfI>=VF.length){badge(2);go(4)}else render()},2300)}
+function rt(i){if(rutSel.has(i))rutSel.delete(i);else rutSel.add(i);document.getElementById('ru'+i).classList.toggle('sel')}
+function rc(){let ok=true;RUT.forEach((r,i)=>{const e=document.getElementById('ru'+i);const s=rutSel.has(i);e.classList.remove('ok','ko');if(s===r[1])e.classList.add('ok');else{e.classList.add('ko');ok=false}});const m=document.getElementById('rm');if(ok){m.className='msg good';m.textContent='¡Perfecto! Para ir a la universidad hace falta Bachillerato o un Grado Superior (u otras vías de acceso). Hay varias rutas válidas.';gain(30);badge(3);document.getElementById('rn').disabled=false}else{m.className='msg bad';m.textContent='Revisa los colores y vuelve a intentarlo: las rutas verdes están bien.'}}
+function dl(j){const q=DIL[dil.length][1][j];q[1].split(',').forEach(t=>add(t,2,q[0].toLowerCase()));dil.push(j);gain(10);if(dil.length>=DIL.length){badge(4);go(6)}else render()}
+function ac(){const v=document.getElementById('an').value.trim().toUpperCase(),m=document.getElementById('am');if(v==='BRUJULA'){badge(6);gain(50,'¡Desbloqueado!');confetti();go(8)}else{m.className='msg bad';m.textContent='Casi… ordena bien las letras.'}}
+function result(){const mx=Math.max(...Object.values(sc),1),top=Object.entries(sc).sort((a,b)=>b[1]-a[1]),code=top.slice(0,3).map(x=>x[0]);
+ const[pr,gr,yr]=slv;const est=[pr>=4?"Aprendes mejor <b>haciendo</b>: busca proyectos, prácticas y talleres.":pr<=2?"Te sientes cómodo/a con <b>teoría y lectura</b>.":"Combinas teoría y práctica."];est.push(gr>=4?"Rindes en <b>grupo</b>.":gr<=2?"Rindes bien <b>en solitario</b>.":"Te adaptas a ambas formas de trabajar.");
+ const via=(pr>=4&&yr<=2)?"Una <b>FP de Grado Medio</b> (2 años) es una vía natural para ti, y desde ella puedes seguir a Grado Superior.":(yr>=4&&pr<=3)?"El <b>Bachillerato</b> y los estudios universitarios encajan con tu deseo de seguir estudiando.":"Tanto el <b>Bachillerato</b> como la <b>FP de Grado Medio</b> son opciones razonables: compáralas con tus intereses.";
+ let h=`<div class="p" style="text-align:center"><h2>🏆 ¡Misión cumplida!</h2><p>Has conseguido <b>${xp} XP</b> y ${[...bds.children].filter(b=>b.classList.contains('on')).length} insignias${vfOk>=5?' y la de Experto/a en mitos':''}.</p><div class="nt">Tu código de intereses</div><div class="code">${code.join('')}</div><p>${code.map(c=>`<span class="chip" style="background:${T[c].c}33"><b>${T[c].n}</b> (${T[c].f})</span>`).join('')}</p></div>`;
+ h+=`<div class="p"><h3>📊 Tus seis intereses</h3>${top.map(([k,v])=>`<div class="bar"><span class="nm">${T[k].f}</span><div class="tr"><i style="width:${Math.round(v/mx*100)}%;background:${T[k].c}"></i></div></div>`).join('')}</div>`;
+ h+=`<div class="p"><h3>🛤️ Tus 3 caminos para explorar</h3>`+code.map((c,i)=>{const p=PATH[c];return `<div class="route" style="border-color:${T[c].c}"><h4>${["🥇","🥈","🥉"][i]} Camino ${T[c].n}</h4><p class="why">Aparece por tus respuestas: ${why[c].slice(0,3).join('; ')||'varias opciones relacionadas'}.</p><p><b>Estudios:</b> ${p.b}</p><p><b>FP de Grado Medio:</b> ${p.fp.map(x=>`<span class="chip">${x}</span>`).join('')}</p><p><b>Profesiones:</b> ${p.j.map(x=>`<span class="chip">${x}</span>`).join('')}</p><p>🎯 <b>Mini-reto:</b> ${p.r}</p></div>`}).join('')+`</div>`;
+ h+=`<div class="cols"><div class="pill"><h3>🧠 Cómo aprendes</h3><p>${est.join(' ')}</p><p>${via}</p></div><div class="pill"><h3>🧗 Tu plan</h3><ol><li>Elige una profesión y averigua qué se estudia.</li><li>Haz el mini-reto de tu camino favorito.</li><li>Comenta tu mapa con tu tutor/a y tu familia.</li></ol></div></div><div class="warn" style="margin-top:12px">ℹ️ Esta actividad es una herramienta de autoconocimiento. No es una evaluación profesional ni sustituye al consejo orientador de tu centro.</div><div class="noprint"><button class="pri" onclick="window.print()">🖨️ Imprimir mi mapa</button><button class="sec" onclick="location.reload()">🔄 Jugar otra vez</button></div>`;return h}
+render();
+</script></body></html>
