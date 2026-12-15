@@ -1,113 +1,1483 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Misión Futuro · Tutoría 4.º ESO</title>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Misión Futuro — Tu futuro no se adivina: se descubre, se elige y se construye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--a:#7c3aed;--b:#06d6a0;--c:#ff6b9d;--d:#ffd166;--e:#118ab2;--ink:#1d1b3a}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;color:var(--ink);background:linear-gradient(160deg,#e6e0ff,#ffe3ee 50%,#d9fff3) fixed;min-height:100vh}
-.w{max-width:900px;margin:0 auto;padding:14px 14px 70px}
-.top{position:sticky;top:0;z-index:5;background:#ffffffee;backdrop-filter:blur(6px);border-radius:0 0 20px 20px;padding:10px 16px;box-shadow:0 4px 14px #7c3aed33;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.top h1{margin:0;font-size:1.2rem;color:var(--a);flex:1}
-.xp{background:var(--d);border-radius:20px;padding:4px 14px;font-weight:bold}
-.lv{background:var(--a);color:#fff;border-radius:20px;padding:4px 14px;font-weight:bold}
-.prog{flex-basis:100%;height:10px;background:#e0dcf7;border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--c));transition:width .6s}
-.badges{display:flex;gap:6px;flex-basis:100%;flex-wrap:wrap}
-.bd{font-size:1.4rem;filter:grayscale(1) opacity(.3);transition:.5s}.bd.on{filter:none;transform:scale(1.25)}
-.s{display:none}.s.on{display:block;animation:pop .45s}
-@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
-.p{background:#fff;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 10px 28px #7c3aed22}
-h2{margin:0 0 6px;color:var(--a)}h3{margin:14px 0 6px}
-.nt{font-size:.92rem;opacity:.75;margin:4px 0 10px}
-button{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:11px 24px;cursor:pointer;margin:6px 6px 0 0;transition:.2s}
-.pri{background:linear-gradient(90deg,var(--a),var(--c));color:#fff}.pri:hover{transform:scale(1.06)}.pri:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.sec{background:#ebe7fb;color:var(--ink)}
-.card{background:linear-gradient(135deg,#fff,#f4efff);border:3px solid var(--a);border-radius:24px;padding:30px 20px;text-align:center;font-size:1.3rem;margin:14px auto;max-width:460px;box-shadow:0 8px 20px #7c3aed33;animation:pop .35s}
-.card .em{font-size:3.4rem;display:block;margin-bottom:6px}
-.three{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.g1{background:#06d6a0}.g2{background:#ffd166;color:var(--ink)}.g3{background:#ef476f;color:#fff}
-.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.mc{aspect-ratio:1/1;perspective:600px;cursor:pointer}
-.mc div{width:100%;height:100%;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.8rem;padding:4px;transition:transform .5s;backface-visibility:hidden;position:absolute;inset:0}
-.mc{position:relative}
-.mc .f{background:linear-gradient(135deg,var(--a),var(--c));color:#fff;font-size:2rem}
-.mc .bk{background:#fff;border:3px solid var(--e);transform:rotateY(180deg)}
-.mc.o .f{transform:rotateY(180deg)}.mc.o .bk{transform:rotateY(0)}
-.mc.m .bk{background:#d8ffef;border-color:var(--b)}
-.opt{display:block;border:2px solid #e3defa;border-radius:14px;padding:10px 14px;margin:7px 0;cursor:pointer;background:#fbfaff}
-.opt:hover{border-color:var(--a)}.opt.sel{background:#ece4ff;border-color:var(--a)}
-.opt.ok{background:#d8ffef;border-color:var(--b)}.opt.ko{background:#ffe0e8;border-color:#ef476f}
-.sl{margin:12px 0}.lab{display:flex;justify-content:space-between;font-size:.92rem}input[type=range]{width:100%;accent-color:var(--a)}
-.ana{display:flex;gap:6px;justify-content:center;margin:10px 0}.ana span{width:42px;height:46px;border:2px solid var(--a);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:bold;background:#f4efff;cursor:pointer}
-input[type=text]{width:100%;font-size:1.2rem;padding:10px;border:3px solid var(--a);border-radius:14px;text-align:center;text-transform:uppercase;font-family:inherit}
-.msg{font-weight:bold;min-height:1.4em;margin-top:8px}.good{color:#058c42}.bad{color:#d00}
-.code{font-size:3rem;font-weight:bold;letter-spacing:10px;color:var(--a);text-align:center}
-.bar{display:flex;align-items:center;gap:8px;margin:6px 0}.nm{width:120px;font-size:.9rem}.tr{flex:1;background:#eee;border-radius:10px;height:16px;overflow:hidden}.tr i{display:block;height:100%;border-radius:10px}
-.route{border-left:8px solid var(--a);background:#fbfaff;border-radius:16px;padding:12px 16px;margin:12px 0}
-.chip{display:inline-block;background:#ece4ff;border-radius:14px;padding:3px 11px;margin:3px 3px 3px 0;font-size:.88rem}
-.why{font-style:italic;color:#4b4b6b}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.pill{background:#e8fff7;border-radius:14px;padding:12px}
-.warn{background:#fff6dc;border-radius:12px;padding:10px 14px;font-size:.9rem}
-.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}.cf span{position:absolute;top:-30px;font-size:1.7rem;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-.pt{position:fixed;right:20px;bottom:20px;background:var(--b);color:#fff;font-weight:bold;border-radius:20px;padding:8px 18px;opacity:0;transition:.4s;z-index:8}.pt.on{opacity:1}
-@media print{.top,.noprint{display:none!important}body{background:#fff}.s{display:none}#res{display:block!important}}
-</style></head><body><div class="w">
-<div class="top"><h1>🚀 Misión Futuro</h1><span class="lv" id="lv">Nivel 1 · Novato/a</span><span class="xp">⭐ <b id="xp">0</b> XP</span>
-<div class="prog"><i id="pg"></i></div><div class="badges" id="bds"></div></div>
-<div id="app"></div></div><div class="cf" id="cf"></div><div class="pt" id="pt"></div>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  :root{
+    color-scheme: light dark;
+    --bg:#eef0fa;
+    --bg-soft:#e2e5f6;
+    --surface:#ffffff;
+    --surface-2:#f4f5fd;
+    --ink:#191736;
+    --ink-soft:#4a4870;
+    --ink-faint:#7a78a0;
+    --line:#d5d7ee;
+    --navy:#191736;
+    --navy-2:#232055;
+    --coral:#e8502f;
+    --coral-soft:#fdeee9;
+    --teal:#0b7c6e;
+    --teal-soft:#e2f4f1;
+    --amber:#b97a08;
+    --amber-soft:#fdf3da;
+    --violet:#5a48c9;
+    --violet-soft:#ece9fc;
+    --rose:#b62a5e;
+    --rose-soft:#fbeaf1;
+    --blue:#1f5fa8;
+    --blue-soft:#e6effa;
+    --green:#2f7a2e;
+    --green-soft:#eaf4e6;
+    --shadow:0 10px 30px rgba(25,23,54,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#100f24;
+      --bg-soft:#171633;
+      --surface:#1c1b3d;
+      --surface-2:#232147;
+      --ink:#f0effc;
+      --ink-soft:#c3c1e4;
+      --ink-faint:#9795bd;
+      --line:#37356a;
+      --navy:#0c0b1e;
+      --navy-2:#171633;
+      --coral:#ff7a5c;
+      --coral-soft:#3d2019;
+      --teal:#3ec9b6;
+      --teal-soft:#123631;
+      --amber:#f2b544;
+      --amber-soft:#3a2c10;
+      --violet:#a394ff;
+      --violet-soft:#2a2456;
+      --rose:#f07ba6;
+      --rose-soft:#3d1a29;
+      --blue:#6fb0f2;
+      --blue-soft:#16283f;
+      --green:#7cc977;
+      --green-soft:#1d3319;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Atkinson Hyperlegible", system-ui, sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",sans-serif;line-height:1.08;margin:0}
+  p{margin:0}
+  a{color:var(--violet)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:760px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--navy);
+    color:#f2f1ff;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(560px 300px at 88% -60px, rgba(90,72,201,.55), transparent 65%),
+      radial-gradient(480px 280px at -80px 110%, rgba(11,124,110,.5), transparent 65%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;padding:52px 0 46px}
+  .hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1.5px solid rgba(242,241,255,.35);border-radius:999px;
+    padding:6px 14px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .chip .dot{width:9px;height:9px;border-radius:50%;background:#f2b544;flex:none}
+  .chip.plain{text-transform:none;letter-spacing:0;font-weight:400;border-color:rgba(242,241,255,.22);color:#c9c7ec}
+  .hero h1{font-size:clamp(3rem,9vw,5.4rem);font-weight:800;letter-spacing:-.01em}
+  .hero h1 .fut{color:#f2b544}
+  .hero .subtitle{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-size:clamp(1.35rem,3.6vw,2rem);font-weight:700;line-height:1.25;
+    max-width:640px;margin-top:14px;color:#ffffff;
+  }
+  .hero .subtitle em{font-style:normal;color:#7fe3d2}
+  .hero .lead{max-width:600px;margin-top:14px;color:#c9c7ec;font-size:1.02rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:999px;border:2px solid transparent;
+    padding:12px 24px;min-height:48px;
+    font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-amber{background:#f2b544;color:#241a02}
+  .btn-amber:hover{background:#ffc95e}
+  .btn-ghost{background:transparent;color:#f2f1ff;border-color:rgba(242,241,255,.45)}
+  .btn-ghost:hover{border-color:#f2f1ff}
+  .btn-violet{background:var(--violet);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-violet{color:#14112e} }
+  .btn-line{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .hero-route{margin-top:38px;position:relative}
+  .hero-route svg{width:100%;height:auto;display:block}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:26px}
+  .hero-stats div b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;display:block;color:#fff}
+  .hero-stats div span{font-size:.88rem;color:#a9a7d4}
+
+  /* ---------- PROGRESS ---------- */
+  .missionbar{
+    position:sticky;top:0;z-index:40;
+    background:var(--surface);border-bottom:1.5px solid var(--line);
+  }
+  .missionbar .wrap{display:flex;align-items:center;gap:10px 14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .missionbar .label{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap}
+  .steps{display:flex;gap:8px;flex-wrap:wrap}
+  .step{
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+    border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;
+    font-size:.88rem;font-weight:700;color:var(--ink-soft);background:var(--surface-2);
+    text-decoration:none;min-height:36px;
+  }
+  .step .n{
+    width:24px;height:24px;border-radius:50%;flex:none;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--line);color:var(--ink);font-size:.8rem;
+  }
+  .step.done{border-color:var(--teal);color:var(--teal)}
+  .step.done .n{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .step.done .n{color:#0c231f} }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:56px 0 8px}
+  .chapter-tag{
+    display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;
+    font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);
+  }
+  .chapter-tag::after{content:"";width:44px;height:2px;background:var(--violet);border-radius:2px}
+  h2{font-size:clamp(1.8rem,4.6vw,2.6rem);font-weight:800;margin-bottom:12px}
+  .section-lead{color:var(--ink-soft);max-width:680px;font-size:1.05rem}
+
+  /* story */
+  .letter{
+    margin-top:28px;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .letter-head{
+    background:var(--navy-2);color:#e9e8ff;padding:16px 24px;
+    display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.9rem;
+  }
+  .letter-head b{color:#f2b544}
+  .letter-body{padding:26px 24px 8px}
+  .letter-body p{margin-bottom:16px;max-width:680px}
+  .letter-body .sign{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.1rem}
+  .beats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:6px 24px 26px}
+  .beat{background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+  .beat .when{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+  .beat p{font-size:.94rem;color:var(--ink-soft)}
+  .beat b{color:var(--ink)}
+  @media (max-width:760px){ .beats{grid-template-columns:1fr} }
+
+  /* ---------- QUIZ ---------- */
+  .quiz-shell{margin-top:28px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px}
+  .quiz-progress{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .quiz-progress .bar{flex:1;height:10px;border-radius:99px;background:var(--bg-soft);overflow:hidden}
+  .quiz-progress .bar i{display:block;height:100%;width:0;background:var(--violet);border-radius:99px;transition:width .35s ease}
+  .quiz-progress span{font-size:.88rem;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .quiz-q{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.25;margin-bottom:6px}
+  .quiz-hint{color:var(--ink-faint);font-size:.93rem;margin-bottom:18px}
+  .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){ .quiz-opts{grid-template-columns:1fr} }
+  .quiz-opt{
+    text-align:left;background:var(--surface-2);border:2px solid var(--line);border-radius:14px;
+    padding:16px;font-family:inherit;font-size:1rem;color:var(--ink);cursor:pointer;line-height:1.4;
+    display:flex;gap:12px;align-items:flex-start;min-height:56px;
+  }
+  .quiz-opt:hover{border-color:var(--violet)}
+  .quiz-opt .k{
+    flex:none;width:30px;height:30px;border-radius:9px;background:var(--violet-soft);color:var(--violet);
+    display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;margin-top:1px;
+  }
+  .quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+  .quiz-nav .back{background:none;border:none;color:var(--ink-soft);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;padding:10px 6px;min-height:44px}
+  .quiz-nav .back[disabled]{opacity:.35;cursor:default}
+  .quiz-result{display:none}
+  .quiz-result.show{display:block}
+  .profile-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+  .profile-badge{
+    flex:none;width:76px;height:76px;border-radius:22px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem;color:#fff;
+  }
+  .profile-head h3{font-size:1.6rem;font-weight:800;margin-bottom:4px}
+  .profile-head p{color:var(--ink-soft);max-width:520px}
+  .profile-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  @media (max-width:640px){ .profile-cols{grid-template-columns:1fr} }
+  .profile-box{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--surface-2)}
+  .profile-box h4{margin:0 0 8px;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint)}
+  .profile-box ul{margin:0;padding-left:18px}
+  .profile-box li{margin-bottom:5px}
+  .second-profile{margin-top:16px;font-size:.97rem;color:var(--ink-soft)}
+  .second-profile b{color:var(--ink)}
+
+  /* ---------- MEMORY ---------- */
+  .memory-shell{margin-top:28px}
+  .memory-hud{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:16px;
+  }
+  .hud-box{
+    background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+    padding:10px 18px;min-width:104px;
+  }
+  .hud-box b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;display:block;line-height:1.1}
+  .hud-box span{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint)}
+  .hud-actions{margin-left:auto;display:flex;align-items:center}
+  .board{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  }
+  @media (max-width:560px){ .board{gap:8px} }
+  .card{perspective:700px;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;min-height:0;display:block;width:100%}
+  .card-inner{
+    display:block;position:relative;width:100%;aspect-ratio:3/3.6;
+    transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1);
+  }
+  .card.flipped .card-inner{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+    padding:10px 8px;text-align:center;overflow:hidden;
+  }
+  .face-back{
+    background:var(--navy-2);color:#e9e8ff;border:2px solid var(--navy-2);
+    background-image:radial-gradient(rgba(242,180,68,.28) 1.6px, transparent 1.7px);
+    background-size:16px 16px;
+  }
+  .face-back .compass{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;color:#f2b544;line-height:1}
+  .face-back small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#a9a7d4}
+  .face-front{background:var(--surface);border:2px solid var(--line);transform:rotateY(180deg)}
+  .face-front .kind{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+  .face-front .mono{
+    width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;color:#fff;flex:none;
+  }
+  .face-front .name{font-weight:700;font-size:.92rem;line-height:1.22}
+  .face-front .sub{font-size:.76rem;color:var(--ink-soft);line-height:1.3}
+  @media (max-width:560px){
+    .face-front .name{font-size:.78rem}
+    .face-front .sub{display:none}
+    .face-front .mono{width:34px;height:34px;font-size:.85rem;border-radius:10px}
+    .face{gap:5px;padding:7px 5px}
+  }
+  .card.matched{cursor:default}
+  .card.matched .face-front{border-color:var(--teal);background:var(--teal-soft)}
+  .card.wrong .card-inner{animation:shake .35s ease}
+  @keyframes shake{0%,100%{transform:rotateY(180deg)}25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+  @media (prefers-reduced-motion: reduce){
+    .card-inner{transition:none}
+    .card.wrong .card-inner{animation:none}
+    html{scroll-behavior:auto}
+  }
+  .kind-prof{background:var(--violet-soft);color:var(--violet)}
+  .kind-route{background:var(--amber-soft);color:var(--amber)}
+  .match-toast{
+    display:none;margin-top:16px;background:var(--teal-soft);border:1.5px solid var(--teal);
+    border-radius:14px;padding:16px 18px;
+  }
+  .match-toast.show{display:block}
+  .match-toast b{color:var(--teal)}
+  .match-toast p{margin-top:4px;font-size:.97rem}
+  .win-banner{
+    display:none;margin-top:16px;background:var(--navy);color:#f2f1ff;border-radius:14px;padding:20px;
+  }
+  .win-banner.show{display:block}
+  .win-banner h3{font-size:1.3rem;margin-bottom:6px;color:#f2b544}
+  .win-banner p{color:#c9c7ec;font-size:.97rem}
+
+  /* fichas */
+  .fichas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  @media (max-width:700px){ .fichas{grid-template-columns:1fr} }
+  .ficha{
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;
+  }
+  .ficha.locked{opacity:.62;border-style:dashed;box-shadow:none}
+  .ficha-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+  .ficha-top .mono{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:#fff;flex:none}
+  .ficha-top h3{font-size:1.15rem;font-weight:800;line-height:1.15}
+  .ficha-top .sector{font-size:.8rem;color:var(--ink-faint);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .ficha p{font-size:.95rem;color:var(--ink-soft);margin-bottom:10px}
+  .ficha .ruta{
+    background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:10px;
+  }
+  .ficha .ruta b{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:3px}
+  .ficha .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:.78rem;font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--ink-soft)}
+  .ficha .locked-note{font-size:.92rem;color:var(--ink-faint)}
+
+  /* ---------- ROUTES MAP ---------- */
+  .route-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .route-tab{
+    border:2px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:10px 20px;font-family:inherit;font-weight:700;font-size:.97rem;cursor:pointer;min-height:44px;
+  }
+  .route-tab[aria-selected="true"]{background:var(--navy);color:#f2f1ff;border-color:var(--navy)}
+  .route-panel{
+    margin-top:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:24px;display:none;
+  }
+  .route-panel.show{display:block}
+  .route-panel h3{font-size:1.35rem;font-weight:800;margin-bottom:6px}
+  .route-panel .intro{color:var(--ink-soft);max-width:640px;margin-bottom:18px}
+  .route-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:760px){ .route-steps{grid-template-columns:1fr} }
+  .route-step{background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:14px}
+  .route-step .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--coral);font-size:1.2rem}
+  .route-step b{display:block;margin:4px 0}
+  .route-step p{font-size:.9rem;color:var(--ink-soft)}
+  .route-note{margin-top:16px;font-size:.93rem;color:var(--ink-soft);background:var(--amber-soft);border-radius:10px;padding:12px 14px}
+  .route-note b{color:var(--amber)}
+
+  /* ---------- EXAMPLE TIMELINE ---------- */
+  .example{margin-top:28px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px}
+  .example-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+  .example-head .mono{width:56px;height:56px;border-radius:16px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;flex:none}
+  @media (prefers-color-scheme: dark){ .example-head .mono{color:#0c231f} }
+  .example-head h3{font-size:1.45rem;font-weight:800}
+  .example-head p{color:var(--ink-soft);max-width:560px}
+  .timeline{margin-top:18px;position:relative;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+  .tl-item{position:relative;padding:0 0 20px}
+  .tl-item:last-child{padding-bottom:2px}
+  .tl-item::before{
+    content:"";position:absolute;left:-24px;top:5px;width:13px;height:13px;border-radius:50%;
+    background:var(--surface);border:3.5px solid var(--teal);
+  }
+  .tl-item .stage{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+  .tl-item b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.08rem;display:block;margin:2px 0 3px}
+  .tl-item p{color:var(--ink-soft);font-size:.96rem;max-width:620px}
+  .example-alt{margin-top:14px;font-size:.94rem;color:var(--ink-soft);border-top:1.5px dashed var(--line);padding-top:14px}
+  .example-alt b{color:var(--ink)}
+
+  /* ---------- PLAN / FINALE ---------- */
+  .plan-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:26px}
+  @media (max-width:760px){ .plan-grid{grid-template-columns:1fr} }
+  .plan-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .plan-card h3{font-size:1.2rem;font-weight:800;margin-bottom:14px}
+  .plan-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .plan-list li{display:flex;gap:12px;align-items:flex-start}
+  .plan-list .box{
+    flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--violet);
+    display:flex;align-items:center;justify-content:center;color:var(--violet);font-weight:800;font-size:.85rem;margin-top:1px;
+  }
+  .plan-list p{font-size:.96rem;color:var(--ink-soft)}
+  .plan-list b{color:var(--ink)}
+  .plan-summary p{color:var(--ink-soft);font-size:.97rem;margin-bottom:12px}
+  .plan-summary .empty-note{color:var(--ink-faint);font-style:italic}
+  .plan-summary .fill b{color:var(--ink)}
+  footer{margin-top:64px;background:var(--navy);color:#c9c7ec}
+  footer .wrap{padding-top:34px;padding-bottom:40px}
+  footer h2{color:#fff;font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:10px}
+  footer h2 .fut{color:#f2b544}
+  footer p{max-width:620px;font-size:.98rem}
+  footer .fine{margin-top:22px;font-size:.83rem;color:#8f8dc0;border-top:1px solid rgba(242,241,255,.18);padding-top:16px}
+  /* ---------- GAME HUD: XP, NIVEL, ENERGÍA, LOGROS ---------- */
+  .missionbar .wrap{flex-direction:column;align-items:stretch;gap:10px}
+  .gamehud{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;width:100%}
+  .level-badge{
+    flex:none;width:52px;height:52px;border-radius:16px;background:var(--violet);color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+    box-shadow:0 4px 14px rgba(90,72,201,.35);
+  }
+  @media (prefers-color-scheme: dark){ .level-badge{color:#14112e} }
+  .level-badge .lv-num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem}
+  .level-badge .lv-word{font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+  .xp-block{flex:1 1 230px;min-width:190px}
+  .energy-block{flex:0 1 190px;min-width:150px}
+  .bar-labels{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.78rem;font-weight:700;color:var(--ink-soft);margin-bottom:5px}
+  .bar-name{display:inline-flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.05em;font-size:.72rem}
+  .bar-name svg{flex:none}
+  .bar-name .lv-name{text-transform:none;letter-spacing:0;font-size:.82rem;color:var(--ink)}
+  .bar-track{height:13px;border-radius:99px;background:var(--bg-soft);overflow:hidden;position:relative}
+  .xp-track{overflow:visible}
+  .bar-fill{display:block;height:100%;width:0;border-radius:99px;transition:width .6s cubic-bezier(.3,.8,.3,1)}
+  .xp-fill{background:var(--violet);background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.22) 0 8px, transparent 8px 16px)}
+  #hud-energy-fill{background:var(--teal)}
+  #xp-float{position:absolute;inset:0;pointer-events:none}
+  .xp-float-item{
+    position:absolute;right:2px;top:-8px;color:var(--violet);font-weight:800;font-size:.88rem;white-space:nowrap;
+    animation:floatUp 1.7s ease forwards;
+  }
+  @keyframes floatUp{0%{opacity:0;transform:translateY(8px)}18%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+  .logros-pill{
+    flex:none;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);
+    background:var(--surface-2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.88rem;color:var(--ink);
+  }
+  .logros-pill svg{color:var(--amber)}
+  .steps-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+  .game-toast{
+    position:fixed;left:50%;top:12px;z-index:90;max-width:min(92vw,480px);
+    transform:translate(-50%,-18px);opacity:0;pointer-events:none;
+    background:var(--navy);color:#f2f1ff;border-radius:14px;padding:13px 18px;
+    box-shadow:0 14px 34px rgba(10,8,30,.4);text-align:center;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .game-toast.show{opacity:1;transform:translate(-50%,0)}
+  .game-toast b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.02rem;color:#f2b544}
+  .game-toast span{font-size:.9rem;color:#c9c7ec}
+  .class-chip{
+    display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    background:var(--amber-soft);color:var(--amber);border-radius:99px;padding:4px 12px;margin-bottom:14px;
+  }
+  .routes-progress{margin-top:12px;font-weight:700;color:var(--ink-soft);font-size:.93rem}
+  .routes-progress b{color:var(--violet)}
+
+  /* logros */
+  .logros-card{margin-top:26px}
+  .logros-card .logros-count{color:var(--violet)}
+  .logros-card p.lead-sm{color:var(--ink-soft);font-size:.95rem;margin-top:2px}
+  .logros-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin-top:16px}
+  .logro{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface-2)}
+  .logro.locked{opacity:.55;border-style:dashed;background:var(--surface)}
+  .logro .mono{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:#fff;margin-bottom:9px}
+  .logro h4{margin:0 0 4px;font-size:.95rem;line-height:1.2}
+  .logro p{font-size:.8rem;color:var(--ink-soft);line-height:1.35;margin-bottom:8px}
+  .logro .state{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}
+  .logro.locked .state{color:var(--ink-faint)}
+
+  /* misión completada */
+  .mission-complete{
+    display:none;margin-top:14px;background:var(--navy);color:#f2f1ff;border-radius:var(--radius);
+    padding:28px 24px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .mission-complete.show{display:block}
+  .mission-complete h3{font-size:1.55rem;color:#f2b544;margin-bottom:8px}
+  .mission-complete p{color:#c9c7ec;max-width:640px}
+  .mc-stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:20px}
+  .mc-stats div b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;display:block;color:#fff}
+  .mc-stats div span{font-size:.85rem;color:#a9a7d4}
+  .confetti-bit{position:absolute;width:9px;height:14px;top:-18px;border-radius:2px;pointer-events:none;animation-name:confettiFall;animation-timing-function:linear;animation-fill-mode:forwards}
+  @keyframes confettiFall{to{transform:translateY(360px) rotate(560deg)}}
+  @media (prefers-reduced-motion: reduce){
+    .xp-float-item{animation:none;opacity:0}
+    .bar-fill{transition:none}
+    .game-toast{transition:none}
+    .confetti-bit{display:none}
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <span class="chip"><span class="dot"></span> Tutoría · 4.º de ESO · Orientación</span>
+      <span class="chip plain">Versión elaborada — ejemplo completo del juego</span>
+    </div>
+    <h1>MISIÓN <span class="fut">FUTURO</span></h1>
+    <p class="subtitle">Tu futuro no se adivina: <em>se descubre, se elige y se construye.</em></p>
+    <p class="lead">Una aventura de orientación en cinco capítulos: recibe una carta de tu yo de 2036, descubre qué se te da bien, empareja profesiones con los estudios que llevan a ellas y sal con un plan real para después de la ESO. Y se juega de verdad: gana experiencia (XP), sube de nivel, encadena rachas y desbloquea logros por el camino.</p>
+    <div class="hero-cta">
+      <a class="btn btn-amber" href="#historia">Empezar la misión</a>
+      <a class="btn btn-ghost" href="#memory">Ir directo al memory</a>
+    </div>
+    <div class="hero-route" aria-hidden="true">
+      <svg viewBox="0 0 900 120" fill="none" role="img">
+        <path d="M20 92 C 180 20, 300 118, 450 58 S 740 22, 880 66" stroke="#f2b544" stroke-width="3.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <circle cx="20" cy="92" r="9" fill="#f2b544"/>
+        <circle cx="300" cy="88" r="7" fill="#7fe3d2"/>
+        <circle cx="450" cy="58" r="7" fill="#a394ff"/>
+        <circle cx="640" cy="52" r="7" fill="#ff7a5c"/>
+        <circle cx="880" cy="66" r="11" fill="none" stroke="#f2b544" stroke-width="3.5"/>
+        <circle cx="880" cy="66" r="4" fill="#f2b544"/>
+        <text x="20" y="118" fill="#a9a7d4" font-size="13" font-family="Atkinson Hyperlegible, sans-serif">Hoy · 4.º de ESO</text>
+        <text x="796" y="34" fill="#f2f1ff" font-size="14" font-weight="bold" font-family="Atkinson Hyperlegible, sans-serif">Tu profesión</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div><b>6</b><span>preguntas de autoconocimiento</span></div>
+      <div><b>8</b><span>profesiones por descubrir</span></div>
+      <div><b>4</b><span>vías generales tras la ESO</span></div>
+      <div><b>1</b><span>plan tuyo al terminar</span></div>
+      <div><b>950</b><span>puntos de experiencia en juego</span></div>
+      <div><b>7</b><span>logros por desbloquear</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PROGRESS ================= -->
+<nav class="missionbar" aria-label="Progreso de la misión">
+  <div class="wrap">
+    <div class="gamehud" aria-label="Tu progreso de juego: nivel, experiencia, energía y logros">
+      <div class="level-badge" aria-hidden="true"><span class="lv-num" id="hud-level-num">1</span><span class="lv-word">Nivel</span></div>
+      <div class="xp-block">
+        <div class="bar-labels">
+          <span class="bar-name"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg> Experiencia · <span class="lv-name" id="hud-level-name">Cadete del futuro</span></span>
+          <span id="hud-xp-text">0 / 150 XP</span>
+        </div>
+        <div class="bar-track xp-track"><span class="bar-fill xp-fill" id="hud-xp-fill"></span><span id="xp-float"></span></div>
+      </div>
+      <div class="energy-block">
+        <div class="bar-labels">
+          <span class="bar-name"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M13 2 4.6 13.4h6L9.4 22 19 10.2h-6.2L13 2z"/></svg> Energía</span>
+          <span id="hud-energy-text">50%</span>
+        </div>
+        <div class="bar-track"><span class="bar-fill" id="hud-energy-fill" style="width:50%"></span></div>
+      </div>
+      <span class="logros-pill"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 3h14v2h3v3a5 5 0 0 1-5 5h-.4A6 6 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A6 6 0 0 1 7.4 13H7a5 5 0 0 1-5-5V5h3V3zm-1 4v1a3 3 0 0 0 3 3V7H4zm16 0h-3v4a3 3 0 0 0 3-3V7z"/></svg> Logros <b id="hud-logros-count">0 / 7</b></span>
+    </div>
+    <div class="steps-row">
+      <span class="label">Tu misión</span>
+      <div class="steps">
+        <a class="step" id="step-historia" href="#historia"><span class="n">1</span>La carta</a>
+        <a class="step" id="step-quiz" href="#conocete"><span class="n">2</span>Conócete</a>
+        <a class="step" id="step-memory" href="#memory"><span class="n">3</span>Memory de profesiones</a>
+        <a class="step" id="step-rutas" href="#rutas"><span class="n">4</span>Mapa de rutas</a>
+        <a class="step" id="step-plan" href="#plan"><span class="n">5</span>Tu plan</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="game-toast" id="game-toast" role="status" aria-live="polite">
+  <b id="game-toast-title"></b>
+  <span id="game-toast-text"></span>
+</div>
+
+<!-- ================= CAPÍTULO 1: HISTORIA ================= -->
+<section id="historia">
+  <div class="wrap">
+    <span class="chapter-tag">Capítulo 1 · La historia</span>
+    <h2>Una carta que no debería existir</h2>
+    <p class="section-lead">Todo empieza una mañana cualquiera, en tutoría. En tu pupitre aparece un sobre sin remitente. Dentro, una carta escrita con tu letra… pero fechada dentro de diez años.</p>
+
+    <article class="letter">
+      <div class="letter-head">
+        <span>De: <b>tu yo de 2036</b></span>
+        <span>Para: <b>ti, en 4.º de ESO</b></span>
+        <span>Asunto: <b>no elijas a ciegas</b></span>
+      </div>
+      <div class="letter-body">
+        <p>Hola. Soy tú, con diez años más. Te escribo desde el trabajo que tengo hoy, en un descanso, y quiero contarte una cosa que a mí nadie me explicó a tiempo: <strong>no llegué aquí por suerte. Llegué siguiendo un mapa.</strong></p>
+        <p>Ese mapa tenía tres capas. La primera era conocerme: saber qué se me daba bien de verdad, no lo que tocaba decir. La segunda era entender las profesiones por dentro: qué hace cada una en su día a día. Y la tercera era la ruta: qué estudios, en qué orden, llevan de donde estás ahora hasta allí.</p>
+        <p>Este juego es ese mapa. Si lo completas, al final tendrás algo que yo no tuve a tu edad: <strong>un plan con tu nombre</strong>. No tiene que ser el plan definitivo. Tiene que ser el primero.</p>
+        <p class="sign">— Tú, en 2036</p>
+      </div>
+      <div class="beats">
+        <div class="beat">
+          <p class="when">La misión</p>
+          <p>Completa los capítulos en orden: <b>conócete</b>, descifra el <b>archivo de profesiones</b> en el memory y traza <b>tu ruta</b> en el mapa de estudios.</p>
+        </div>
+        <div class="beat">
+          <p class="when">La recompensa</p>
+          <p>Cada pareja del memory desbloquea la <b>ficha completa</b> de una profesión: qué hace, qué estudios necesita y qué tiene que dársete bien.</p>
+        </div>
+        <div class="beat">
+          <p class="when">La regla de oro</p>
+          <p>No hay respuestas de examen. Hay respuestas <b>tuyas</b>: en el capítulo 2, contesta lo que es verdad hoy, no lo que suena bien.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CAPÍTULO 2: AUTOCONOCIMIENTO ================= -->
+<section id="conocete">
+  <div class="wrap">
+    <span class="chapter-tag">Capítulo 2 · Autoconocimiento</span>
+    <h2>Antes de elegir estudios, mira el mapa interior</h2>
+    <p class="section-lead">Seis preguntas rápidas. No miden notas: miden cómo eres cuando nadie te está evaluando. Al terminar sabrás tu perfil — y qué profesiones encajan con él en el memory.</p>
+
+    <div class="quiz-shell">
+      <div id="quiz-play">
+        <div class="quiz-progress">
+          <span id="quiz-count">Pregunta 1 de 6</span>
+          <div class="bar"><i id="quiz-bar"></i></div>
+        </div>
+        <p class="quiz-q" id="quiz-q"></p>
+        <p class="quiz-hint" id="quiz-hint"></p>
+        <div class="quiz-opts" id="quiz-opts"></div>
+        <div class="quiz-nav">
+          <button class="back" id="quiz-back" type="button">← Anterior</button>
+          <span style="font-size:.88rem;color:var(--ink-faint)">Toca una respuesta para avanzar</span>
+        </div>
+      </div>
+
+      <div class="quiz-result" id="quiz-result" aria-live="polite">
+        <span class="class-chip">Clase desbloqueada · tu personaje para esta misión</span>
+        <div class="profile-head">
+          <div class="profile-badge" id="profile-badge">?</div>
+          <div>
+            <h3 id="profile-name"></h3>
+            <p id="profile-desc"></p>
+          </div>
+        </div>
+        <div class="profile-cols">
+          <div class="profile-box">
+            <h4>Se te da bien</h4>
+            <ul id="profile-strengths"></ul>
+          </div>
+          <div class="profile-box">
+            <h4>Profesiones que encajan contigo</h4>
+            <ul id="profile-jobs"></ul>
+          </div>
+        </div>
+        <p class="second-profile" id="profile-second"></p>
+        <div class="quiz-nav">
+          <button class="btn btn-line" id="quiz-restart" type="button">Repetir el test</button>
+          <a class="btn btn-violet" href="#memory">Buscarlas en el memory →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPÍTULO 3: MEMORY ================= -->
+<section id="memory">
+  <div class="wrap">
+    <span class="chapter-tag">Capítulo 3 · El juego</span>
+    <h2>El archivo de profesiones: el memory</h2>
+    <p class="section-lead">En el archivo hay <strong>16 cartas</strong>: 8 profesiones y sus 8 rutas concretas de estudios (una por profesión). Voltea dos cartas y empareja cada profesión con <strong>los estudios que de verdad llevan a ella</strong>. Cada pareja suma puntos y XP, y si encadenas parejas sin fallar, tu <strong>racha</strong> multiplica los puntos. Fallar no castiga: solo reinicia la racha y gasta un poco de energía, que se recarga acertando. Cada pareja que cierres desbloquea su ficha completa debajo del tablero.</p>
+
+    <div class="memory-shell">
+      <div class="memory-hud">
+        <div class="hud-box"><b id="hud-pairs">0 / 8</b><span>Parejas</span></div>
+        <div class="hud-box"><b id="hud-score">0</b><span>Puntos</span></div>
+        <div class="hud-box"><b id="hud-streak">0</b><span>Racha</span></div>
+        <div class="hud-box"><b id="hud-moves">0</b><span>Movimientos</span></div>
+        <div class="hud-box"><b id="hud-time">0:00</b><span>Tiempo</span></div>
+        <div class="hud-actions">
+          <button class="btn btn-line" id="btn-restart" type="button">↻ Barajar y reiniciar</button>
+        </div>
+      </div>
+
+      <div class="board" id="board" role="group" aria-label="Tablero del memory de profesiones"></div>
+
+      <div class="match-toast" id="match-toast" aria-live="polite">
+        <b id="match-title"></b>
+        <p id="match-text"></p>
+      </div>
+
+      <div class="win-banner" id="win-banner">
+        <h3>Archivo completo. Mensaje de 2036:</h3>
+        <p id="win-text"></p>
+      </div>
+
+      <h3 style="margin-top:34px;font-size:1.3rem;font-weight:800">Fichas desbloqueadas</h3>
+      <p style="color:var(--ink-soft);margin-top:6px">Cada ficha responde a las tres preguntas que importan: qué hace esta profesión, qué estudios necesita y qué tiene que dársete bien para disfrutarla.</p>
+      <div class="fichas" id="fichas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPÍTULO 4: MAPA DE RUTAS ================= -->
+<section id="rutas">
+  <div class="wrap">
+    <span class="chapter-tag">Capítulo 4 · El mapa de rutas</span>
+    <h2>Después de la ESO no hay un camino: hay cuatro</h2>
+    <p class="section-lead">La idea clave de este capítulo: <strong>ninguna ruta es “la buena”</strong>. La buena es la que lleva a la profesión que quieres, por la puerta que mejor encaja contigo. Toca cada ruta y mira cómo se entra y a dónde lleva.</p>
+
+    <div class="route-tabs" role="tablist" aria-label="Rutas de estudios después de la ESO">
+      <button class="route-tab" role="tab" aria-selected="true" data-route="bach" type="button">Bachillerato</button>
+      <button class="route-tab" role="tab" aria-selected="false" data-route="fp" type="button">Formación Profesional</button>
+      <button class="route-tab" role="tab" aria-selected="false" data-route="uni" type="button">Universidad</button>
+      <button class="route-tab" role="tab" aria-selected="false" data-route="opo" type="button">Oposiciones y otros accesos</button>
+    </div>
+    <p class="routes-progress" id="routes-count">Has explorado <b>0 de 4</b> rutas · cada ruta nueva que abras suma +25 XP</p>
+
+    <div class="route-panel show" id="panel-bach">
+      <h3>Bachillerato — la vía de preparación</h3>
+      <p class="intro">Dos cursos para profundizar y llegar a la universidad o a un ciclo superior de FP con más base. No es un fin: es una plataforma de despegue.</p>
+      <div class="route-steps">
+        <div class="route-step"><span class="n">1</span><b>Elige modalidad según tu destino</b><p>Ciencias y Tecnología para profesiones sanitarias, técnicas e ingenierías. Humanidades y Ciencias Sociales para derecho, educación o psicología. Artes para diseño y creación.</p></div>
+        <div class="route-step"><span class="n">2</span><b>Elige las optativas con estrategia</b><p>Biología y Química si apuntas a salud; Dibujo Técnico si apuntas a técnica; la modalidad y las optativas pesan en la nota de admisión a la universidad.</p></div>
+        <div class="route-step"><span class="n">3</span><b>Salidas al terminar</b><p>PAU (selectividad) y grado universitario, o acceso directo a un Grado Superior de FP. También es requisito habitual para muchas oposiciones.</p></div>
+      </div>
+      <p class="route-note"><b>Ojo:</b> elegir modalidad “porque van mis amigos” es el error clásico. Se elige mirando la profesión del final del camino, no el pupitre de al lado.</p>
+    </div>
+
+    <div class="route-panel" id="panel-fp">
+      <h3>Formación Profesional — aprender haciendo el oficio</h3>
+      <p class="intro">Ciclos prácticos, con prácticas en empresas reales (FCT), que llevan a un título oficial de técnico o técnica. Es la ruta más corta hacia muchas profesiones.</p>
+      <div class="route-steps">
+        <div class="route-step"><span class="n">1</span><b>Grado Medio (2 años)</b><p>Se entra con el título de ESO. Ejemplos: Cocina y Gastronomía, Instalaciones Eléctricas y Automáticas, Cuidados Auxiliares de Enfermería.</p></div>
+        <div class="route-step"><span class="n">2</span><b>Grado Superior (2 años)</b><p>Se entra con Bachillerato o con un Grado Medio de la misma familia. Ejemplos: Desarrollo de Aplicaciones Web, Educación Infantil, Integración Social.</p></div>
+        <div class="route-step"><span class="n">3</span><b>Y después, si quieres, más</b><p>Un Grado Superior da acceso directo a la universidad. La FP no es un callejón: es una escalera con descansos para trabajar por el camino.</p></div>
+      </div>
+      <p class="route-note"><b>Ojo:</b> un título de FP es un título oficial que habilita para ejercer el oficio. Auxiliar de enfermería (FP) y enfermería (grado universitario) son profesiones distintas: no las confundas en el memory.</p>
+    </div>
+
+    <div class="route-panel" id="panel-uni">
+      <h3>Universidad — el grado y lo que viene después</h3>
+      <p class="intro">Cuatro años de grado (seis en Medicina) para las profesiones que exigen titulación universitaria: salud, educación, psicología, derecho, ingenierías…</p>
+      <div class="route-steps">
+        <div class="route-step"><span class="n">1</span><b>Acceso: PAU o Grado Superior</b><p>Desde Bachillerato, con la PAU y la nota de admisión. Desde un Grado Superior de FP, acceso directo con la nota media del ciclo.</p></div>
+        <div class="route-step"><span class="n">2</span><b>El grado (4 años)</b><p>Asignaturas, prácticas en centros reales y trabajo de fin de grado. En salud y educación, las prácticas son una parte enorme de la formación.</p></div>
+        <div class="route-step"><span class="n">3</span><b>Especialización</b><p>Algunas profesiones piden un paso más: máster habilitante (Psicología General Sanitaria, profesorado), MIR en Medicina, EIR en Enfermería.</p></div>
+      </div>
+      <p class="route-note"><b>Ojo:</b> la nota de corte no es “lo difícil que es la carrera”: es la nota de la última persona que entró el año pasado. Cambia cada curso.</p>
+    </div>
+
+    <div class="route-panel" id="panel-opo">
+      <h3>Oposiciones y otros accesos — la puerta del empleo público</h3>
+      <p class="intro">Policía, bomberos, administración, correos… Muchas profesiones públicas no se estudian en una facultad: se preparan para un examen oficial, la oposición.</p>
+      <div class="route-steps">
+        <div class="route-step"><span class="n">1</span><b>Requisito de partida</b><p>Cada cuerpo pide un nivel: ESO, Bachillerato o titulación universitaria, además de pruebas físicas o psicotécnicas en cuerpos como Policía o Bomberos.</p></div>
+        <div class="route-step"><span class="n">2</span><b>Preparación</b><p>Temario oficial, exámenes tipo test y, según el cuerpo, pruebas físicas y entrevistas. Se prepara por libre o en academia, durante meses o años.</p></div>
+        <div class="route-step"><span class="n">3</span><b>Plaza y formación</b><p>Al aprobar, muchos cuerpos incluyen un periodo de formación en su propia escuela (por ejemplo, la academia de policía) antes de incorporarse.</p></div>
+      </div>
+      <p class="route-note"><b>Ojo:</b> “opositar” también es una ruta que se planifica desde la ESO: si tu destino pide Bachillerato, esa decisión se toma ahora, en 4.º.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EJEMPLO COMPLETO ================= -->
+<section id="ejemplo">
+  <div class="wrap">
+    <span class="chapter-tag">El ejemplo resuelto</span>
+    <h2>Así se ve una ruta entera, paso a paso</h2>
+    <p class="section-lead">Para que veas cómo se usa todo lo anterior, aquí tienes una misión completa y real: de un aula de 4.º de ESO a trabajar de enfermera. Cada paso es una decisión concreta.</p>
+
+    <article class="example">
+      <div class="example-head">
+        <div class="mono">EN</div>
+        <div>
+          <h3>Ejemplo: quiero ser enfermera</h3>
+          <p>Perfil que encaja: <strong>cuidadora</strong> — se le da bien escuchar, mantener la calma y ayudar a personas en momentos difíciles. Le gusta Biología y no le da miedo un hospital.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="stage">Ahora · 4.º de ESO</span>
+          <b>Elige el itinerario de Ciencias</b>
+          <p>Matricúlate en Biología y Geología y Física y Química. Son la base de todo lo que viene: sin ciencias en la ESO, el Bachillerato científico cuesta el doble.</p>
+        </div>
+        <div class="tl-item">
+          <span class="stage">16–18 años · Bachillerato</span>
+          <b>Bachillerato de Ciencias y Tecnología, rama de salud</b>
+          <p>Dos cursos con Biología y Química como asignaturas clave: son las que más ponderan para entrar en Enfermería en la PAU.</p>
+        </div>
+        <div class="tl-item">
+          <span class="stage">18 años · Acceso</span>
+          <b>PAU (selectividad) y preinscripción universitaria</b>
+          <p>Con la nota de admisión eliges universidad. Enfermería suele tener nota de corte media-alta: la constancia en Bachillerato es parte de la ruta, no un detalle.</p>
+        </div>
+        <div class="tl-item">
+          <span class="stage">18–22 años · Universidad</span>
+          <b>Grado en Enfermería (4 años)</b>
+          <p>Anatomía, farmacología, cuidados… y prácticas clínicas en hospitales y centros de salud desde los primeros cursos. Al graduarte ya eres enfermera colegiable.</p>
+        </div>
+        <div class="tl-item">
+          <span class="stage">22 años en adelante · Profesión</span>
+          <b>A trabajar — y a especializarse si quieres</b>
+          <p>Hospital, centro de salud (CAP), residencias, salud escolar… Si quieres una especialidad (matrona, salud mental, pediatría…), la vía es el examen EIR y dos años de residencia.</p>
+        </div>
+      </div>
+      <p class="example-alt"><b>¿Y si las notas no llegan?</b> Hay plan B real: el ciclo de Grado Medio de Técnico en Cuidados Auxiliares de Enfermería (TCAE) permite trabajar en el ámbito sanitario en 2 años, conocer la profesión desde dentro y, después, seguir subiendo — Grado Superior y, desde ahí, acceso a la universidad. Una ruta más larga no es una ruta peor: es otra ruta.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CAPÍTULO 5: TU PLAN ================= -->
+<section id="plan">
+  <div class="wrap">
+    <span class="chapter-tag">Capítulo 5 · Tu plan</span>
+    <h2>Sal de la misión con un plan, no con una idea suelta</h2>
+    <p class="section-lead">Tu resumen se rellena con lo que has hecho en el juego: tu perfil del capítulo 2 y las profesiones que has desbloqueado en el memory. Después, la lista de movimientos para esta misma semana.</p>
+
+    <div class="plan-card logros-card">
+      <h3>Tu mochila de logros · <span class="logros-count" id="logros-count">0 / 7</span></h3>
+      <p class="lead-sm">Siete medallas escondidas en la misión. Algunas ya las tendrás sin darte cuenta; otras piden puntería, como cerrar el memory en 20 movimientos o menos.</p>
+      <div class="logros-grid" id="logros-grid"></div>
+    </div>
+
+    <div class="plan-grid">
+      <div class="plan-card plan-summary">
+        <h3>Tu ficha de misión</h3>
+        <div id="plan-fill">
+          <p class="empty-note">Todavía está vacía. Completa el test de autoconocimiento y cierra parejas en el memory: tu ficha se irá escribiendo aquí sola, como le pasó a tu yo de 2036.</p>
+        </div>
+      </div>
+      <div class="plan-card">
+        <h3>Tus próximos 4 movimientos</h3>
+        <ul class="plan-list">
+          <li><span class="box">1</span><p><b>Escribe tu profesión candidata</b> y su ruta completa en una hoja, como el ejemplo de enfermería. Si no puedes escribir la ruta, eso es lo primero que tienes que investigar.</p></li>
+          <li><span class="box">2</span><p><b>Comprueba la decisión de este curso:</b> ¿las optativas que has elegido en 4.º te acercan a esa ruta o te la cierran? Todavía estás a tiempo de hablarlo en tutoría.</p></li>
+          <li><span class="box">3</span><p><b>Habla con una persona que ya haga ese trabajo.</b> Quince minutos de conversación real valen más que diez vídeos: pregúntale qué estudió y qué es lo peor y lo mejor de su día.</p></li>
+          <li><span class="box">4</span><p><b>Elige un plan B de la misma familia.</b> Como el TCAE para enfermería: una segunda puerta hacia el mismo mundo, por si la primera se pone cuesta arriba.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mission-complete" id="mission-complete" aria-live="polite">
+      <h3>¡Misión completada!</h3>
+      <p>Has hecho exactamente lo que tu yo de 2036 te pidió en la carta: conocerte, mirar las profesiones por dentro, explorar las rutas y salir con un plan con tu nombre. Esto ya no es un juego de tutoría: es tu mapa.</p>
+      <div class="mc-stats">
+        <div><b id="mc-xp">0 XP</b><span>Experiencia total</span></div>
+        <div><b id="mc-level">—</b><span>Nivel final</span></div>
+        <div><b id="mc-logros">0 / 7</b><span>Logros desbloqueados</span></div>
+        <div><b id="mc-memory">—</b><span>Tu memory</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>El mapa ya lo tienes. <span class="fut">Ahora camínalo.</span></h2>
+    <p>Tu yo de 2036 no te pide que aciertes a la primera. Te pide que elijas con información: conociéndote, mirando las profesiones por dentro y sabiendo qué estudios lleva cada una. Eso, exactamente eso, es lo que acabas de practicar.</p>
+    <p class="fine">Misión Futuro · Versión elaborada (ejemplo) · Juego de orientación para tutoría de 4.º de ESO: historia, autoconocimiento, memory de profesiones y rutas de estudios del sistema educativo español (Bachillerato, FP, universidad y oposiciones).</p>
+  </div>
+</footer>
+
 <script>
-const T={R:{n:"Hacedor/a",f:"Realista",c:"#e17055"},I:{n:"Investigador/a",f:"Investigador",c:"#118ab2"},A:{n:"Creador/a",f:"Artístico",c:"#e84393"},S:{n:"Cuidador/a",f:"Social",c:"#06d6a0"},E:{n:"Impulsor/a",f:"Emprendedor",c:"#ffb703"},C:{n:"Organizador/a",f:"Convencional",c:"#7c3aed"}};
-const PATH={R:{b:"Bachillerato de Ciencias y Tecnología (vía ingeniería) o FP práctica",fp:["Mantenimiento y Servicios a la Producción","Electricidad y Electrónica","Edificación y Obra Civil","Agraria","Actividades Físicas y Deportivas"],j:["Técnico/a de mantenimiento","Electricista","Técnico/a agrario","Entrenador/a deportivo"],r:"Desmonta o arregla un objeto sencillo con un adulto y observa cuánto disfrutas."},
-I:{b:"Bachillerato de Ciencias (vía Salud o Ingeniería)",fp:["Sanidad (laboratorio)","Informática y Comunicaciones","Química"],j:["Investigador/a","Ingeniero/a","Programador/a","Analista de datos"],r:"Haz un curso gratuito de introducción a programación o ciencia de datos."},
-A:{b:"Bachillerato de Artes o de Humanidades",fp:["Imagen y Sonido","Artes Gráficas","Diseño y Comunicación visual"],j:["Diseñador/a gráfico/a","Animador/a 3D","Arquitecto/a","Músico/a o productor/a"],r:"Crea una mini-obra (cartel, canción, vídeo de 30 s) y enséñasela a alguien."},
-S:{b:"Bachillerato de Humanidades y Ciencias Sociales o de Ciencias (Salud)",fp:["Sanidad","Servicios Socioculturales y a la Comunidad"],j:["Maestro/a","Enfermero/a","Psicólogo/a","Trabajador/a social"],r:"Entrevista a alguien que enseñe o cuide y pregúntale lo mejor y lo más difícil."},
-E:{b:"Bachillerato de Humanidades y Ciencias Sociales (Ciencias Sociales)",fp:["Comercio y Marketing","Administración y Gestión","Hostelería y Turismo"],j:["Empresario/a","Comercial o marketing","Director/a de proyectos","Gestor/a de eventos"],r:"Monta un mini-proyecto (vender algo, organizar un torneo) y calcula costes y beneficios."},
-C:{b:"Bachillerato de Ciencias Sociales o de Ciencias (según interés)",fp:["Administración y Gestión","Informática y Comunicaciones (sistemas)","Logística y gestión"],j:["Contable","Administrativo/a","Auditor/a","Técnico/a de calidad"],r:"Organiza el presupuesto o calendario de algo real (un viaje, un torneo)."}};
-const SORT=[["🔧","Reparar una bici o un aparato","R"],["🔬","Hacer un experimento y sacar conclusiones","I"],["🎸","Componer o tocar música","A"],["🧑‍🏫","Explicar algo a un compañero","S"],["🛍️","Vender un producto con tu estilo","E"],["📅","Planificar un calendario de estudio","C"],["🌱","Cuidar un huerto o animales","R"],["💻","Programar un juego sencillo","I"],["🎬","Grabar y editar un vídeo","A"],["❤️","Acompañar a alguien que lo necesita","S"],["🏆","Organizar un torneo del instituto","E"],["📑","Clasificar y archivar documentos","C"]];
-const MEM=[["🧑‍🔬","Científico/a","Investiga y descubre","I"],["🛠️","Técnico/a de mantenimiento","Repara y pone a punto","R"],["🎨","Diseñador/a","Crea imágenes y productos","A"],["🩺","Enfermero/a","Cuida la salud","S"],["📣","Director/a comercial","Lidera ventas y equipos","E"],["📊","Contable","Controla cuentas y datos","C"]];
-const VF=[["Con una FP de Grado Medio ya no puedo acceder nunca a un Grado Superior.",false,"Falso: desde Grado Medio se puede acceder a Grado Superior."],["Los ciclos de Grado Medio duran 2 años (2.000 horas).",true,"Verdadero."],["Para entrar en un Grado Medio se necesita el título de la ESO u otro que lo permita.",true,"Verdadero: se necesita el título de la ESO o el de Técnico Básico."],["Es buena idea elegir estudios solo porque los eligen mis amigos.",false,"Falso: las decisiones deben basarse en intereses, capacidades y objetivos personales."],["El Bachillerato tiene modalidades distintas, como Ciencias y Tecnología, Humanidades y Ciencias Sociales o Artes.",true,"Verdadero (los nombres pueden variar según la comunidad)."],["Tener un perfil mixto, con varios intereses, es raro y no sirve.",false,"Falso: casi todas las personas tienen intereses mezclados, y eso abre más opciones."]];
-const RUT=[["ESO → Bachillerato → Grado Superior",true],["ESO → FP Grado Medio → FP Grado Superior",true],["ESO → Bachillerato → Universidad",true],["ESO → FP Grado Medio → Mundo laboral",true],["ESO → Universidad directamente, sin Bachillerato ni FP",false]];
-const DIL=[["💼 Te ofrecen dos trabajos. ¿Cuál eliges?",[["Sueldo alto y tareas siempre iguales","C,E"],["Sueldo medio y mucha creatividad","A"],["Sueldo normal y ayudar a la gente cada día","S"],["Sueldo variable, pero decido yo mi proyecto","E"]]],
-["🏝️ Tu equipo gana un viaje. ¿Qué papel asumes?",[["Organizo horarios y presupuesto","C"],["Busco rutas curiosas y datos del lugar","I"],["Me encargo de que todos estén bien","S"],["Preparo fotos y vídeos del viaje","A"],["Preparo la ruta de montaña y el equipo","R"]]],
-["🚨 Algo falla en el instituto (WiFi caída). ¿Qué haces?",[["Investigo el problema paso a paso","I"],["Lo arreglo con mis manos si puedo","R"],["Coordino a la gente para solucionarlo","E"],["Calmo a los compañeros y busco ayuda","S"]]],
-["🎁 Tienes un día libre y 20 €. ¿En qué los inviertes?",[["Material para un proyecto creativo","A"],["Herramientas o un kit de montaje","R"],["Un libro o curso para aprender algo","I"],["Producto para revender","E"],["Guardarlos y apuntar mis gastos","C"]]]];
-const BADG=[["🧭","Explorador/a"],["🧠","Estratega"],["🔮","Mitos desmontados"],["🗺️","Cartógrafo/a"],["⚖️","Decisor/a"],["🎚️","Aprendiz único/a"],["🔓","Maestro/a"]];
-const sc={R:0,I:0,A:0,S:0,E:0,C:0},why={R:[],I:[],A:[],S:[],E:[],C:[]};
-let st=0,xp=0,sortI=0,sortLove=[],mem=[],flip=[],found=0,memPick=new Set(),vf=0,vfI=0,vfOk=0,rutSel=new Set(),dil=[],slv=[3,3,3],ana="",anaAns="";
-const app=document.getElementById('app');
-const bds=document.getElementById('bds');BADG.forEach(b=>bds.insertAdjacentHTML('beforeend',`<span class="bd" title="${b[1]}">${b[0]}</span>`));
-function add(t,p,l){sc[t]+=p;if(l&&why[t].length<3&&!why[t].includes(l))why[t].push(l)}
-function gain(n,msg){xp+=n;document.getElementById('xp').textContent=xp;const lv=xp>=300?["Nivel 4 · Maestro/a",4]:xp>=200?["Nivel 3 · Experto/a",3]:xp>=100?["Nivel 2 · Aventurero/a",2]:["Nivel 1 · Novato/a",1];document.getElementById('lv').textContent=lv[0];const p=document.getElementById('pt');p.textContent='+'+n+' XP '+(msg||'');p.classList.add('on');setTimeout(()=>p.classList.remove('on'),1400)}
-function badge(i){bds.children[i].classList.add('on')}
-function confetti(){const c=document.getElementById('cf');c.innerHTML='';for(let i=0;i<40;i++){const s=document.createElement('span');s.textContent=['🎉','✨','⭐','🧭','🚀'][i%5];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*1.5+'s';c.appendChild(s)}setTimeout(()=>c.innerHTML='',4500)}
-function go(n){st=n;document.getElementById('pg').style.width=(n/8*100)+'%';render();window.scrollTo({top:0,behavior:'smooth'})}
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function render(){let h="";
- if(st===0)h=`<div class="s on"><div class="p" style="text-align:center"><h2>🎮 ¡Bienvenido/a a Misión Futuro!</h2><p>Superarás <b>7 retos</b> con juegos, rompecabezas y dilemas. Ganarás XP e insignias, y al final desbloquearás tu <b>mapa personal</b> con caminos para explorar tu futuro académico y profesional.</p><p class="nt">No hay respuestas correctas en los retos de intereses: se trata de conocerte. Tus respuestas se quedan en tu dispositivo.</p><button class="pri" onclick="go(1)">▶ ¡Comenzar!</button></div></div>`;
- if(st===1){const c=SORT[sortI];h=`<div class="s on"><div class="p" style="text-align:center"><h2>Reto 1 · Clasifica tus actividades</h2><div class="nt">Carta ${sortI+1} de ${SORT.length}. ¿Cuánto te va esta actividad?</div><div class="card"><span class="em">${c[0]}</span>${c[1]}</div><div class="three"><button class="g1" onclick="so(2)">😍 Me encanta</button><button class="g2" onclick="so(1)">🙂 Puede ser</button><button class="g3" onclick="so(0)">🙅 No es lo mío</button></div></div></div>`}
- if(st===2){h=`<div class="s on"><div class="p"><h2>Reto 2 · Memoria de profesiones</h2><div class="nt">Encuentra las parejas: cada profesión con lo que hace. Parejas: <b id="fd">${found}</b>/6</div><div class="mem">${mem.map((m,i)=>`<div class="mc ${flip.includes(i)||m.m?'o':''} ${m.m?'m':''}" onclick="mf(${i})"><div class="f">❓</div><div class="bk">${m.tx}</div></div>`).join('')}</div>${found===6?memEnd():''}</div></div>`}
- if(st===3){const q=VF[vfI];h=`<div class="s on"><div class="p"><h2>Reto 3 · Mitos y verdades</h2><div class="nt">Afirmación ${vfI+1} de ${VF.length}</div><div class="card" style="font-size:1.1rem">${q[0]}</div><div class="three"><button class="g1" onclick="vo(true)">✅ Verdadero</button><button class="g3" onclick="vo(false)">❌ Falso</button></div><div class="msg" id="vm"></div></div></div>`}
- if(st===4){h=`<div class="s on"><div class="p"><h2>Reto 4 · El mapa de rutas</h2><div class="nt">Marca todas las rutas que sí son posibles después de 4.º de ESO (con el título).</div>${RUT.map((r,i)=>`<label class="opt ${rutSel.has(i)?'sel':''}" id="ru${i}" onclick="rt(${i})">${r[0]}</label>`).join('')}<div class="msg" id="rm"></div><button class="pri" onclick="rc()">Comprobar</button><button class="pri" id="rn" disabled onclick="go(5)">Siguiente ▶</button></div></div>`}
- if(st===5){const i=dil.length;if(i<DIL.length){const q=DIL[i];h=`<div class="s on"><div class="p"><h2>Reto 5 · Dilemas del futuro</h2><div class="nt">Dilema ${i+1} de ${DIL.length}. Elige lo que harías de verdad.</div><div class="card" style="font-size:1.15rem">${q[0]}</div>${q[1].map((o,j)=>`<div class="opt" onclick="dl(${j})">${o[0]}</div>`).join('')}</div></div>`}else h=''}
- if(st===6){h=`<div class="s on"><div class="p"><h2>Reto 6 · Tu laboratorio de aprendizaje</h2><div class="nt">Mueve los deslizadores. Son tendencias, no etiquetas.</div>${[["Aprendo mejor con…","Teoría y lectura","Práctica y proyectos"],["Prefiero estudiar…","Solo/a","En grupo"],["Me veo estudiando…","Pocos años más","Muchos años"]].map((s,k)=>`<div class="sl"><div class="lab"><span>${s[1]}</span><b>${s[0]}</b><span>${s[2]}</span></div><input type="range" min="1" max="5" value="${slv[k]}" oninput="slv[${k}]=+this.value"></div>`).join('')}<button class="pri" onclick="gain(25);badge(5);go(7)">Continuar ▶</button></div></div>`}
- if(st===7){const word="BRUJULA";if(!ana)ana=shuffle([...word]).join('');h=`<div class="s on"><div class="p" style="text-align:center"><h2>Reto 7 · El enigma final</h2><p>Ordena las letras para desbloquear tu mapa. Pista: es lo que te ayuda a orientarte.</p><div class="ana">${[...ana].map(c=>`<span>${c}</span>`).join('')}</div><input type="text" id="an" placeholder="Escribe la palabra" autocomplete="off"><div class="msg" id="am"></div><button class="pri" onclick="ac()">Desbloquear 🔓</button></div></div>`}
- if(st===8){h=`<div class="s on" id="res">${result()}</div>`}
- app.innerHTML=h}
-function so(v){const c=SORT[sortI];if(v){add(c[2],v==2?2:1,c[1].toLowerCase())}sortI++;if(sortI>=SORT.length){gain(30,'¡Reto 1!');badge(0);mem=[];shuffle(MEM.flatMap((m,k)=>[{k,tx:`<span style="font-size:1.8rem">${m[0]}</span><br>${m[1]}`},{k,tx:m[2]}])).forEach(x=>mem.push(Object.assign(x,{m:false})));go(2)}else render()}
-function mf(i){if(mem[i].m||flip.includes(i)||flip.length>=2)return;flip.push(i);render();if(flip.length===2){const[a,b]=flip;setTimeout(()=>{if(mem[a].k===mem[b].k){mem[a].m=mem[b].m=true;found++;gain(5)}flip=[];render()},900)}}
-function memEnd(){return `<h3>🎯 ¿Cuáles te gustaría probar? (elige hasta 2)</h3>${MEM.map((m,k)=>`<label class="opt ${memPick.has(k)?'sel':''}" onclick="mp(${k})">${m[0]} ${m[1]}: ${m[2].toLowerCase()}</label>`).join('')}<button class="pri" ${memPick.size?'':'disabled'} onclick="me()">Siguiente ▶</button>`}
-function mp(k){if(memPick.has(k))memPick.delete(k);else if(memPick.size<2)memPick.add(k);render()}
-function me(){memPick.forEach(k=>add(MEM[k][3],3,MEM[k][1].toLowerCase()));gain(30);badge(1);go(3)}
-function vo(a){const q=VF[vfI],ok=a===q[1];if(ok){vfOk++;gain(10)}const m=document.getElementById('vm');m.className='msg '+(ok?'good':'bad');m.textContent=(ok?'¡Correcto! ':'Casi. ')+q[2];document.querySelectorAll('.three button').forEach(b=>b.disabled=true);setTimeout(()=>{vfI++;if(vfI>=VF.length){badge(2);go(4)}else render()},2300)}
-function rt(i){if(rutSel.has(i))rutSel.delete(i);else rutSel.add(i);document.getElementById('ru'+i).classList.toggle('sel')}
-function rc(){let ok=true;RUT.forEach((r,i)=>{const e=document.getElementById('ru'+i);const s=rutSel.has(i);e.classList.remove('ok','ko');if(s===r[1])e.classList.add('ok');else{e.classList.add('ko');ok=false}});const m=document.getElementById('rm');if(ok){m.className='msg good';m.textContent='¡Perfecto! Para ir a la universidad hace falta Bachillerato o un Grado Superior (u otras vías de acceso). Hay varias rutas válidas.';gain(30);badge(3);document.getElementById('rn').disabled=false}else{m.className='msg bad';m.textContent='Revisa los colores y vuelve a intentarlo: las rutas verdes están bien.'}}
-function dl(j){const q=DIL[dil.length][1][j];q[1].split(',').forEach(t=>add(t,2,q[0].toLowerCase()));dil.push(j);gain(10);if(dil.length>=DIL.length){badge(4);go(6)}else render()}
-function ac(){const v=document.getElementById('an').value.trim().toUpperCase(),m=document.getElementById('am');if(v==='BRUJULA'){badge(6);gain(50,'¡Desbloqueado!');confetti();go(8)}else{m.className='msg bad';m.textContent='Casi… ordena bien las letras.'}}
-function result(){const mx=Math.max(...Object.values(sc),1),top=Object.entries(sc).sort((a,b)=>b[1]-a[1]),code=top.slice(0,3).map(x=>x[0]);
- const[pr,gr,yr]=slv;const est=[pr>=4?"Aprendes mejor <b>haciendo</b>: busca proyectos, prácticas y talleres.":pr<=2?"Te sientes cómodo/a con <b>teoría y lectura</b>.":"Combinas teoría y práctica."];est.push(gr>=4?"Rindes en <b>grupo</b>.":gr<=2?"Rindes bien <b>en solitario</b>.":"Te adaptas a ambas formas de trabajar.");
- const via=(pr>=4&&yr<=2)?"Una <b>FP de Grado Medio</b> (2 años) es una vía natural para ti, y desde ella puedes seguir a Grado Superior.":(yr>=4&&pr<=3)?"El <b>Bachillerato</b> y los estudios universitarios encajan con tu deseo de seguir estudiando.":"Tanto el <b>Bachillerato</b> como la <b>FP de Grado Medio</b> son opciones razonables: compáralas con tus intereses.";
- let h=`<div class="p" style="text-align:center"><h2>🏆 ¡Misión cumplida!</h2><p>Has conseguido <b>${xp} XP</b> y ${[...bds.children].filter(b=>b.classList.contains('on')).length} insignias${vfOk>=5?' y la de Experto/a en mitos':''}.</p><div class="nt">Tu código de intereses</div><div class="code">${code.join('')}</div><p>${code.map(c=>`<span class="chip" style="background:${T[c].c}33"><b>${T[c].n}</b> (${T[c].f})</span>`).join('')}</p></div>`;
- h+=`<div class="p"><h3>📊 Tus seis intereses</h3>${top.map(([k,v])=>`<div class="bar"><span class="nm">${T[k].f}</span><div class="tr"><i style="width:${Math.round(v/mx*100)}%;background:${T[k].c}"></i></div></div>`).join('')}</div>`;
- h+=`<div class="p"><h3>🛤️ Tus 3 caminos para explorar</h3>`+code.map((c,i)=>{const p=PATH[c];return `<div class="route" style="border-color:${T[c].c}"><h4>${["🥇","🥈","🥉"][i]} Camino ${T[c].n}</h4><p class="why">Aparece por tus respuestas: ${why[c].slice(0,3).join('; ')||'varias opciones relacionadas'}.</p><p><b>Estudios:</b> ${p.b}</p><p><b>FP de Grado Medio:</b> ${p.fp.map(x=>`<span class="chip">${x}</span>`).join('')}</p><p><b>Profesiones:</b> ${p.j.map(x=>`<span class="chip">${x}</span>`).join('')}</p><p>🎯 <b>Mini-reto:</b> ${p.r}</p></div>`}).join('')+`</div>`;
- h+=`<div class="cols"><div class="pill"><h3>🧠 Cómo aprendes</h3><p>${est.join(' ')}</p><p>${via}</p></div><div class="pill"><h3>🧗 Tu plan</h3><ol><li>Elige una profesión y averigua qué se estudia.</li><li>Haz el mini-reto de tu camino favorito.</li><li>Comenta tu mapa con tu tutor/a y tu familia.</li></ol></div></div><div class="warn" style="margin-top:12px">ℹ️ Esta actividad es una herramienta de autoconocimiento. No es una evaluación profesional ni sustituye al consejo orientador de tu centro.</div><div class="noprint"><button class="pri" onclick="window.print()">🖨️ Imprimir mi mapa</button><button class="sec" onclick="location.reload()">🔄 Jugar otra vez</button></div>`;return h}
-render();
-</script></body></html>
+(function(){
+  "use strict";
+
+  /* ============ DATA: PROFESIONES ============ */
+  var PROF = {
+    enfermeria: {
+      name: "Enfermería",
+      mono: "EN", color: "var(--teal)", sector: "Salud",
+      routeShort: "Bachillerato de Ciencias + Grado en Enfermería",
+      routeDetail: "Bachillerato de Ciencias y Tecnología (con Biología y Química) → PAU → Grado en Enfermería (4 años). Especialidad opcional vía EIR.",
+      does: "Cuida a personas enfermas o en recuperación: cura, administra tratamientos, acompaña a pacientes y familias y trabaja en equipo con médicos y médicas en hospitales y centros de salud.",
+      skills: ["Empatía y calma bajo presión", "Biología y ciencias de la salud", "Trabajo en equipo"],
+      matchMsg: "Hospital, centro de salud, residencias… Enfermería se estudia en la universidad: es un grado de 4 años, no un ciclo de FP. ¡No lo confundas con el auxiliar (TCAE)!"
+    },
+    daw: {
+      name: "Desarrollo web",
+      mono: "DW", color: "var(--violet)", sector: "Tecnología",
+      routeShort: "FP Superior: Desarrollo de Aplicaciones Web (DAW)",
+      routeDetail: "ESO → Bachillerato o Grado Medio de informática → Ciclo Superior DAW (2 años, con prácticas en empresa). También da acceso a la universidad.",
+      does: "Crea y mantiene las páginas y aplicaciones que usamos cada día: programa, diseña cómo se ven, conecta bases de datos y soluciona errores. Trabaja en empresas tecnológicas o por su cuenta.",
+      skills: ["Lógica y resolución de problemas", "Constancia y autonomía", "Inglés técnico"],
+      matchMsg: "Para programar webs no hace falta ir primero a la universidad: el ciclo superior DAW es un título oficial de 2 años con prácticas en empresas reales."
+    },
+    primaria: {
+      name: "Maestro/a de Primaria",
+      mono: "MP", color: "var(--coral)", sector: "Educación",
+      routeShort: "Bachillerato + Grado en Educación Primaria",
+      routeDetail: "Bachillerato (cualquier modalidad; Humanidades y Ciencias Sociales es la habitual) → PAU → Grado en Educación Primaria (4 años) → oposiciones si quieres plaza pública.",
+      does: "Enseña a niños y niñas de 6 a 12 años a leer, pensar, convivir y descubrir el mundo. Prepara clases, evalúa, habla con las familias y detecta cuándo un alumno necesita ayuda.",
+      skills: ["Paciencia y comunicación", "Creatividad para explicar", "Organización"],
+      matchMsg: "Ser maestro/a es profesión universitaria: grado de 4 años. Y si quieres trabajar en la escuela pública, después tocan oposiciones."
+    },
+    electricidad: {
+      name: "Electricista",
+      mono: "EL", color: "var(--amber)", sector: "Oficios técnicos",
+      routeShort: "FP Medio: Instalaciones Eléctricas y Automáticas",
+      routeDetail: "ESO → Ciclo de Grado Medio en Instalaciones Eléctricas y Automáticas (2 años, con prácticas). Con experiencia y carnés oficiales, instalador/a autorizado/a.",
+      does: "Instala y repara la electricidad de casas, edificios e industrias: cuadros eléctricos, iluminación, automatismos y cada vez más placas solares y puntos de carga de coches eléctricos.",
+      skills: ["Habilidad manual y precisión", "Física y matemáticas aplicadas", "Seguridad y método"],
+      matchMsg: "Ruta directa desde la ESO: en 2 años de Grado Medio tienes título oficial de técnico y puedes estar trabajando. La FP también es futuro."
+    },
+    psicologia: {
+      name: "Psicología",
+      mono: "PS", color: "var(--rose)", sector: "Salud y personas",
+      routeShort: "Grado en Psicología + Máster en Psicología General Sanitaria",
+      routeDetail: "Bachillerato → PAU → Grado en Psicología (4 años) → para trabajar en salud, Máster en Psicología General Sanitaria (2 años) o vía PIR.",
+      does: "Ayuda a las personas a entender y cuidar su salud mental: evalúa, hace terapia, trabaja en centros de salud, colegios, empresas o consultas privadas.",
+      skills: ["Escucha sin juzgar", "Biología y estadística", "Ética y confidencialidad"],
+      matchMsg: "Ojo al detalle: el grado solo no habilita para hacer terapia en salud. Hace falta el máster habilitante o el PIR. Las rutas largas también se planifican paso a paso."
+    },
+    cocina: {
+      name: "Cocina profesional",
+      mono: "CO", color: "var(--green)", sector: "Hostelería",
+      routeShort: "FP Medio: Cocina y Gastronomía",
+      routeDetail: "ESO → Ciclo de Grado Medio en Cocina y Gastronomía (2 años, con prácticas en restaurantes). Después, Grado Superior en Dirección de Cocina si quieres dirigir una cocina.",
+      does: "Cocina en restaurantes, hoteles y colectividades: prepara alimentos, organiza partidas, cuida la higiene y crea platos. Con experiencia, puede llegar a jefatura de cocina.",
+      skills: ["Paladar y creatividad", "Rapidez y resistencia", "Orden e higiene"],
+      matchMsg: "La cocina profesional se aprende cocinando: el Grado Medio combina aula-taller y prácticas en restaurantes desde el primer curso."
+    },
+    fisio: {
+      name: "Fisioterapia",
+      mono: "FI", color: "var(--blue)", sector: "Salud",
+      routeShort: "Bachillerato de Ciencias + Grado en Fisioterapia",
+      routeDetail: "Bachillerato de Ciencias y Tecnología (con Biología) → PAU → Grado en Fisioterapia (4 años, con prácticas clínicas).",
+      does: "Ayuda a las personas a recuperar el movimiento tras lesiones, operaciones o enfermedades: ejercicio terapéutico, masaje, rehabilitación en clínicas, hospitales, residencias y clubes deportivos.",
+      skills: ["Conocimiento del cuerpo humano", "Trato cercano y motivación", "Constancia"],
+      matchMsg: "Fisioterapia es grado universitario de 4 años. Comparte familia con enfermería (salud), pero su ruta y su día a día son distintos: por eso cada carta tiene su pareja exacta."
+    },
+    diseno: {
+      name: "Diseño gráfico",
+      mono: "DG", color: "#8a5a12", sector: "Arte y comunicación",
+      routeShort: "Bachillerato de Artes + Grado en Diseño",
+      routeDetail: "Bachillerato de Artes → PAU o prueba específica según el centro → Grado en Diseño (4 años) o estudios superiores de diseño. Alternativa: ciclos de FP de artes gráficas.",
+      does: "Da forma visual a mensajes: marcas, carteles, libros, apps y redes sociales. Combina dibujo, tipografía, color y programas de diseño para que las ideas se entiendan de un vistazo.",
+      skills: ["Dibujo y sentido estético", "Creatividad con encargos reales", "Herramientas digitales"],
+      matchMsg: "La modalidad de Artes del Bachillerato existe para esto: si tu mundo es el visual, elegirla en su momento te abre la puerta del grado en Diseño."
+    }
+  };
+  var ORDER = ["enfermeria","daw","primaria","electricidad","psicologia","cocina","fisio","diseno"];
+
+  /* ============ PROGRESO ============ */
+  function markDone(id){
+    var el = document.getElementById(id);
+    if(el) el.classList.add("done");
+  }
+
+  /* ============ SISTEMA DE JUEGO: XP, NIVEL, ENERGÍA Y LOGROS ============ */
+  var MAX_XP = 950;
+  var LEVELS = [
+    { xp: 0,   name: "Cadete del futuro" },
+    { xp: 150, name: "Explorador/a" },
+    { xp: 350, name: "Rastreador/a de rutas" },
+    { xp: 550, name: "Descifrador/a de profesiones" },
+    { xp: 750, name: "Arquitecto/a de futuros" },
+    { xp: 950, name: "Leyenda de 2036" }
+  ];
+  var LOGROS = [
+    { id: "carta",   mono: "CF", color: "var(--violet)", name: "Carta del futuro",      desc: "Lee la carta de tu yo de 2036." },
+    { id: "espejo",  mono: "EI", color: "var(--rose)",   name: "Espejo interior",       desc: "Completa el test y desbloquea tu clase." },
+    { id: "pareja",  mono: "PC", color: "var(--teal)",   name: "Primera conexión",      desc: "Cierra tu primera pareja profesión + estudios." },
+    { id: "archivo", mono: "AC", color: "var(--blue)",   name: "Archivo completo",      desc: "Encuentra las 8 parejas del memory." },
+    { id: "turbo",   mono: "MP", color: "var(--amber)",  name: "Memoria prodigiosa",    desc: "Completa el memory en 20 movimientos o menos." },
+    { id: "rutas",   mono: "CG", color: "var(--coral)",  name: "Cartógrafo/a",          desc: "Explora las 4 rutas del mapa de estudios." },
+    { id: "plan",    mono: "PL", color: "var(--green)",  name: "Plan con nombre propio", desc: "Completa tu ficha con perfil y profesión candidata." }
+  ];
+  var game = { xp: 0, energy: 50, logros: {}, flags: {}, xpGiven: {} };
+  var routesSeen = {};
+
+  function levelFor(xp){
+    var lv = 0;
+    LEVELS.forEach(function(L, i){ if (xp >= L.xp) lv = i; });
+    return lv;
+  }
+  function renderGame(){
+    var lv = levelFor(game.xp);
+    var cur = LEVELS[lv], next = LEVELS[lv + 1];
+    document.getElementById("hud-level-num").textContent = lv + 1;
+    document.getElementById("hud-level-name").textContent = cur.name;
+    var pct, label;
+    if (next){
+      pct = (game.xp - cur.xp) / (next.xp - cur.xp) * 100;
+      label = game.xp + " / " + next.xp + " XP";
+    } else {
+      pct = 100;
+      label = game.xp + " XP · nivel máximo";
+    }
+    document.getElementById("hud-xp-fill").style.width = pct + "%";
+    document.getElementById("hud-xp-text").textContent = label;
+    var e = Math.max(0, Math.min(100, Math.round(game.energy)));
+    var efill = document.getElementById("hud-energy-fill");
+    efill.style.width = e + "%";
+    efill.style.background = e <= 30 ? "var(--coral)" : (e <= 55 ? "#d99a16" : "var(--teal)");
+    document.getElementById("hud-energy-text").textContent = e + "%";
+    document.getElementById("hud-logros-count").textContent = Object.keys(game.logros).length + " / " + LOGROS.length;
+  }
+  var toastTimer = null;
+  function showGameToast(title, text){
+    var t = document.getElementById("game-toast");
+    document.getElementById("game-toast-title").textContent = title;
+    document.getElementById("game-toast-text").textContent = text;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3800);
+  }
+  function xpFloat(txt){
+    var box = document.getElementById("xp-float");
+    if (!box) return;
+    var s = document.createElement("span");
+    s.className = "xp-float-item";
+    s.textContent = txt;
+    box.appendChild(s);
+    setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 1750);
+  }
+  function addXP(n, key, label){
+    if (key){
+      if (game.xpGiven[key]) return;
+      game.xpGiven[key] = true;
+    }
+    var before = levelFor(game.xp);
+    game.xp = Math.min(MAX_XP, game.xp + n);
+    var after = levelFor(game.xp);
+    renderGame();
+    xpFloat("+" + n + " XP" + (label ? " · " + label : ""));
+    if (after > before){
+      setTimeout(function(){
+        showGameToast("¡Subida de nivel! Ahora eres nivel " + (after + 1), "Nueva clase: " + LEVELS[after].name + ". Tu yo de 2036 estaría orgulloso/a.");
+      }, 250);
+    }
+  }
+  function addEnergy(d){
+    /* La energía nunca bloquea: baja un poco al fallar y se recarga acertando. Suelo del 15%. */
+    game.energy = Math.max(15, Math.min(100, game.energy + d));
+    renderGame();
+  }
+  function renderLogros(){
+    var grid = document.getElementById("logros-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    LOGROS.forEach(function(L){
+      var got = !!game.logros[L.id];
+      var d = document.createElement("div");
+      d.className = "logro" + (got ? "" : " locked");
+      d.innerHTML = '<span class="mono" style="background:' + (got ? L.color : "var(--line)") + (got ? "" : ";color:var(--ink-faint)") + '">' + (got ? L.mono : "?") + '</span>' +
+        '<h4></h4><p></p><span class="state">' + (got ? "Desbloqueado" : "Bloqueado") + '</span>';
+      d.querySelector("h4").textContent = L.name;
+      d.querySelector("p").textContent = L.desc;
+      grid.appendChild(d);
+    });
+    var c = document.getElementById("logros-count");
+    if (c) c.textContent = Object.keys(game.logros).length + " / " + LOGROS.length;
+  }
+  function unlockLogro(id){
+    if (game.logros[id]) return;
+    game.logros[id] = true;
+    renderGame();
+    renderLogros();
+    var found = null;
+    LOGROS.forEach(function(L){ if (L.id === id) found = L; });
+    if (found){
+      setTimeout(function(){
+        showGameToast("Logro desbloqueado: " + found.name, found.desc);
+      }, 450);
+    }
+  }
+  function confetti(container){
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var colors = ["#f2b544", "#7fe3d2", "#a394ff", "#ff7a5c", "#3ec9b6"];
+    for (var i = 0; i < 42; i++){
+      var bit = document.createElement("span");
+      bit.className = "confetti-bit";
+      bit.style.left = (Math.random() * 100) + "%";
+      bit.style.background = colors[i % colors.length];
+      bit.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+      bit.style.animationDelay = (Math.random() * 0.7) + "s";
+      container.appendChild(bit);
+      (function(el){ setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 4500); })(bit);
+    }
+  }
+  function checkMissionComplete(){
+    if (game.flags.complete) return;
+    if (!(game.flags.quiz && game.flags.memory && game.flags.routes && game.flags.plan)) return;
+    game.flags.complete = true;
+    var lv = levelFor(game.xp);
+    document.getElementById("mc-xp").textContent = game.xp + " XP";
+    document.getElementById("mc-level").textContent = "Nivel " + (lv + 1) + " · " + LEVELS[lv].name;
+    document.getElementById("mc-logros").textContent = Object.keys(game.logros).length + " / " + LOGROS.length;
+    document.getElementById("mc-memory").textContent = "8 parejas · " + moves + " movimientos · " + fmtTime(seconds);
+    var panel = document.getElementById("mission-complete");
+    panel.classList.add("show");
+    confetti(panel);
+    setTimeout(function(){
+      showGameToast("¡Misión completada!", "Perfil, profesiones, rutas y plan: ya tienes tu mapa. Llévalo a tutoría.");
+    }, 600);
+  }
+  renderGame();
+  renderLogros();
+
+  /* ============ CAPÍTULO 2: QUIZ ============ */
+  var PROFILES = {
+    C: { name: "Perfil Cuidador/a", badge: "CU", color: "var(--teal)",
+         desc: "Tu motor es que las personas estén bien. Escuchas, acompañas y mantienes la calma cuando otros la pierden. Las profesiones de salud, educación y atención a las personas suelen encajar con este perfil.",
+         strengths: ["Escuchar y empatizar", "Mantener la calma bajo presión", "Ayudar sin que te lo pidan"],
+         jobs: ["Enfermería", "Fisioterapia", "Psicología"] },
+    R: { name: "Perfil Creador/a", badge: "CR", color: "var(--rose)",
+         desc: "Piensas en imágenes, sonidos, historias o sabores. Necesitas hacer cosas que antes no existían. Tu riesgo no es la falta de ideas: es no elegir una ruta que las convierta en oficio.",
+         strengths: ["Imaginación y gusto estético", "Expresarte creando", "Ver soluciones distintas"],
+         jobs: ["Diseño gráfico", "Cocina profesional", "Maestro/a de Primaria"] },
+    T: { name: "Perfil Constructor/a", badge: "CO", color: "var(--amber)",
+         desc: "Entiendes las cosas tocándolas y haciéndolas funcionar. Lo abstracto te aburre si no se convierte en algo real. Los oficios técnicos y la FP práctica son tu terreno natural.",
+         strengths: ["Habilidad manual", "Resolver averías y problemas reales", "Aprender haciendo"],
+         jobs: ["Electricista", "Cocina profesional", "Desarrollo web"] },
+    A: { name: "Perfil Analista", badge: "AN", color: "var(--violet)",
+         desc: "Te gusta entender cómo funcionan las cosas por dentro: datos, patrones, causas. Preguntas «¿por qué?» hasta el fondo. Encajas donde hay que pensar con método.",
+         strengths: ["Lógica y razonamiento", "Observar patrones", "Constancia investigando"],
+         jobs: ["Desarrollo web", "Psicología", "Enfermería"] },
+    M: { name: "Perfil Comunicador/a", badge: "CM", color: "var(--coral)",
+         desc: "Tu herramienta es la palabra y el trato con la gente. Explicas, convences, enseñas y conectas personas. Brillaras donde el trabajo se hace hablando y escuchando.",
+         strengths: ["Explicar con claridad", "Trato con personas distintas", "Trabajar en equipo"],
+         jobs: ["Maestro/a de Primaria", "Psicología", "Diseño gráfico"] },
+    O: { name: "Perfil Organizador/a", badge: "OR", color: "var(--blue)",
+         desc: "Donde otros ven caos, tú ves un plan. Te gusta que las cosas salgan, a tiempo y bien hechas. Encajas coordinando equipos, proyectos y servicios.",
+         strengths: ["Planificar y priorizar", "Responsabilidad", "Visión de conjunto"],
+         jobs: ["Fisioterapia", "Maestro/a de Primaria", "Electricista"] }
+  };
+
+  var QUESTIONS = [
+    { q: "¿Qué se te da bien sin que nadie tenga que pedírtelo?",
+      hint: "Piensa en lo que haces incluso cuando nadie mira.",
+      opts: [
+        ["C", "Darme cuenta de que alguien está mal y acercarme a ayudar"],
+        ["R", "Crear algo: dibujar, cocinar, montar un vídeo, escribir"],
+        ["T", "Arreglar o montar cosas con las manos"],
+        ["A", "Entender cómo funciona algo y desmontarlo (a veces, literalmente)"]
+      ]},
+    { q: "En un trabajo en grupo, ¿qué papel coges casi sin darte cuenta?",
+      hint: "El de verdad, no el que te gustaría coger.",
+      opts: [
+        ["M", "Explicar y presentar: se me da bien contar las cosas"],
+        ["O", "Organizar: repartir tareas y controlar los tiempos"],
+        ["C", "Cuidar el ambiente: que nadie se quede fuera ni agobiado"],
+        ["A", "Investigar y traer la información que el grupo necesita"]
+      ]},
+    { q: "¿Qué tipo de problema te da satisfacción resolver?",
+      hint: "Recuerda la última vez que pensaste: «esto lo he hecho yo».",
+      opts: [
+        ["T", "Algo roto que vuelve a funcionar gracias a mí"],
+        ["C", "Una persona que se siente mejor después de hablar conmigo"],
+        ["R", "Un encargo en blanco que termino convertido en algo bonito o sabroso"],
+        ["A", "Un enigma: datos que no cuadran hasta que encuentro el patrón"]
+      ]},
+    { q: "Elige tu sábado ideal:",
+      hint: "Sin pensar en lo que «deberías» hacer.",
+      opts: [
+        ["R", "Cocinar algo nuevo o perderme creando con música de fondo"],
+        ["T", "Taller, bici, bricolaje: terminar el día con algo hecho"],
+        ["M", "Quedar con gente, hablar, reír, conocer a alguien nuevo"],
+        ["O", "Dejar por fin ordenado y planificado todo lo que tenía pendiente"]
+      ]},
+    { q: "¿Qué asignaturas disfrutas más (o sufrirías menos)?",
+      hint: "No las de mejor nota: las que se te pasan rápido.",
+      opts: [
+        ["A", "Matemáticas, Física y Química, Tecnología"],
+        ["C", "Biología y todo lo que tenga que ver con el cuerpo y la salud"],
+        ["R", "Educación Plástica, Música, Lengua cuando es crear"],
+        ["M", "Lengua, Historia, idiomas: leer, debatir, argumentar"]
+      ]},
+    { q: "Dentro de diez años, ¿qué te gustaría que dijeran de tu trabajo?",
+      hint: "Esta es la frase de tu carta de 2036. Elígela bien.",
+      opts: [
+        ["C", "«Ayuda a la gente de verdad, en los momentos importantes»"],
+        ["T", "«Lo que hace funciona, y funciona bien»"],
+        ["R", "«Tiene un estilo propio, se reconoce lo suyo»"],
+        ["O", "«Si está esta persona, el proyecto sale»"]
+      ]}
+  ];
+
+  var quizIdx = 0, quizAnswers = [];
+  var qEl = document.getElementById("quiz-q"),
+      hEl = document.getElementById("quiz-hint"),
+      oEl = document.getElementById("quiz-opts"),
+      cEl = document.getElementById("quiz-count"),
+      bEl = document.getElementById("quiz-bar"),
+      backBtn = document.getElementById("quiz-back");
+
+  function renderQuiz(){
+    var item = QUESTIONS[quizIdx];
+    qEl.textContent = item.q;
+    hEl.textContent = item.hint;
+    cEl.textContent = "Pregunta " + (quizIdx+1) + " de " + QUESTIONS.length;
+    bEl.style.width = ((quizIdx) / QUESTIONS.length * 100) + "%";
+    backBtn.disabled = quizIdx === 0;
+    oEl.innerHTML = "";
+    var letters = ["A","B","C","D"];
+    item.opts.forEach(function(opt, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt";
+      btn.innerHTML = '<span class="k">' + letters[i] + '</span><span></span>';
+      btn.querySelector("span:last-child").textContent = opt[1];
+      btn.addEventListener("click", function(){
+        quizAnswers[quizIdx] = opt[0];
+        addXP(20, "q" + quizIdx, "Respuesta");
+        addEnergy(3);
+        if (quizIdx < QUESTIONS.length - 1) { quizIdx++; renderQuiz(); }
+        else { showProfile(); }
+      });
+      oEl.appendChild(btn);
+    });
+  }
+  backBtn.addEventListener("click", function(){
+    if (quizIdx > 0) { quizIdx--; renderQuiz(); }
+  });
+
+  var myProfile = null;
+  function showProfile(){
+    bEl.style.width = "100%";
+    var counts = {};
+    quizAnswers.forEach(function(a){ counts[a] = (counts[a]||0)+1; });
+    var sorted = Object.keys(counts).sort(function(x,y){ return counts[y]-counts[x]; });
+    var top = PROFILES[sorted[0]];
+    var second = sorted.length > 1 ? PROFILES[sorted[1]] : null;
+    myProfile = top;
+    document.getElementById("quiz-play").style.display = "none";
+    var res = document.getElementById("quiz-result");
+    res.classList.add("show");
+    var badge = document.getElementById("profile-badge");
+    badge.textContent = top.badge;
+    badge.style.background = top.color;
+    document.getElementById("profile-name").textContent = top.name;
+    document.getElementById("profile-desc").textContent = top.desc;
+    var ul1 = document.getElementById("profile-strengths"); ul1.innerHTML = "";
+    top.strengths.forEach(function(s){ var li=document.createElement("li"); li.textContent=s; ul1.appendChild(li); });
+    var ul2 = document.getElementById("profile-jobs"); ul2.innerHTML = "";
+    top.jobs.forEach(function(s){ var li=document.createElement("li"); li.textContent=s; ul2.appendChild(li); });
+    document.getElementById("profile-second").innerHTML = second
+      ? "Y tu segundo perfil es <b>" + second.name.replace("Perfil ","") + "</b>: la mezcla de los dos es tu pista más fina. Busca profesiones donde aparezcan ambos."
+      : "";
+    markDone("step-quiz");
+    game.flags.quiz = true;
+    addXP(40, "profile", "Clase desbloqueada");
+    addEnergy(10);
+    unlockLogro("espejo");
+    updatePlan();
+  }
+  document.getElementById("quiz-restart").addEventListener("click", function(){
+    quizIdx = 0; quizAnswers = []; myProfile = null;
+    document.getElementById("quiz-result").classList.remove("show");
+    document.getElementById("quiz-play").style.display = "";
+    renderQuiz(); updatePlan();
+  });
+  renderQuiz();
+
+  /* ============ CAPÍTULO 3: MEMORY ============ */
+  var board = document.getElementById("board");
+  var firstCard = null, lockBoard = false, matchedPairs = 0, moves = 0;
+  var puntos = 0, racha = 0;
+  var seconds = 0, timerId = null, timerStarted = false;
+  var unlocked = {};
+
+  function fmtTime(s){ return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2); }
+  function startTimer(){
+    if (timerStarted) return; timerStarted = true;
+    timerId = setInterval(function(){ seconds++; document.getElementById("hud-time").textContent = fmtTime(seconds); }, 1000);
+  }
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i+1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function buildBoard(){
+    board.innerHTML = "";
+    firstCard = null; lockBoard = false; matchedPairs = 0; moves = 0;
+    seconds = 0; timerStarted = false;
+    if (timerId) clearInterval(timerId);
+    document.getElementById("hud-pairs").textContent = "0 / 8";
+    document.getElementById("hud-moves").textContent = "0";
+    document.getElementById("hud-time").textContent = "0:00";
+    puntos = 0; racha = 0;
+    document.getElementById("hud-score").textContent = "0";
+    document.getElementById("hud-streak").textContent = "0";
+    document.getElementById("match-toast").classList.remove("show");
+    document.getElementById("win-banner").classList.remove("show");
+
+    var cards = [];
+    ORDER.forEach(function(key){
+      cards.push({ key: key, type: "prof" });
+      cards.push({ key: key, type: "route" });
+    });
+    shuffle(cards);
+
+    cards.forEach(function(c){
+      var p = PROF[c.key];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "card";
+      btn.dataset.key = c.key;
+      btn.dataset.type = c.type;
+      var frontName = c.type === "prof" ? p.name : p.routeShort;
+      var kindLabel = c.type === "prof" ? "Profesión" : "Estudios";
+      var kindClass = c.type === "prof" ? "kind-prof" : "kind-route";
+      btn.setAttribute("aria-label", "Carta boca abajo");
+      btn.innerHTML =
+        '<span class="card-inner">' +
+          '<span class="face face-back"><span class="compass">✦</span><small>Misión Futuro</small></span>' +
+          '<span class="face face-front">' +
+            '<span class="kind ' + kindClass + '">' + kindLabel + '</span>' +
+            '<span class="mono" style="background:' + p.color + '">' + p.mono + '</span>' +
+            '<span class="name"></span>' +
+            (c.type === "route" ? '<span class="sub">¿De qué profesión es esta ruta?</span>' : '<span class="sub">Busca su ruta de estudios</span>') +
+          '</span>' +
+        '</span>';
+      btn.querySelector(".name").textContent = frontName;
+      btn.addEventListener("click", function(){ flipCard(btn); });
+      board.appendChild(btn);
+    });
+    renderFichas();
+  }
+
+  function flipCard(btn){
+    if (lockBoard || btn.classList.contains("flipped")) return;
+    startTimer();
+    btn.classList.add("flipped");
+    btn.setAttribute("aria-label", btn.querySelector(".name").textContent);
+    if (!firstCard) { firstCard = btn; return; }
+
+    moves++;
+    document.getElementById("hud-moves").textContent = moves;
+    var a = firstCard, b = btn;
+    firstCard = null;
+
+    if (a.dataset.key === b.dataset.key && a.dataset.type !== b.dataset.type){
+      a.classList.add("matched"); b.classList.add("matched");
+      a.disabled = true; b.disabled = true;
+      matchedPairs++;
+      document.getElementById("hud-pairs").textContent = matchedPairs + " / 8";
+      var p = PROF[a.dataset.key];
+      unlocked[a.dataset.key] = true;
+      racha++;
+      puntos += 100 + (racha - 1) * 25;
+      document.getElementById("hud-score").textContent = puntos;
+      document.getElementById("hud-streak").textContent = racha;
+      addXP(60, "pair-" + a.dataset.key, p.name);
+      addEnergy(6);
+      if (matchedPairs === 1) unlockLogro("pareja");
+      var toast = document.getElementById("match-toast");
+      document.getElementById("match-title").textContent = "¡Pareja! " + p.name + " = " + p.routeShort;
+      document.getElementById("match-text").textContent = p.matchMsg + (racha >= 2 ? " ¡Racha de " + racha + " parejas seguidas! Bonus de +" + ((racha - 1) * 25) + " puntos." : "");
+      toast.classList.add("show");
+      renderFichas();
+      updatePlan();
+      if (matchedPairs === 8){
+        if (timerId) clearInterval(timerId);
+        var rango = moves <= 14 ? "Rango S · memoria legendaria" : (moves <= 22 ? "Rango A · gran explorador/a" : "Rango B · archivo descifrado");
+        document.getElementById("win-text").textContent =
+          "«Lo hiciste: 8 profesiones, 8 rutas, en " + moves + " movimientos y " + fmtTime(seconds) +
+          ", con " + puntos + " puntos. " + rango + ". Fíjate en lo que ha pasado: ya no ves las profesiones como nombres sueltos, las ves con su camino. Así se elige. Ahora baja al capítulo 5 y escribe tu plan.» — Tú, en 2036";
+        document.getElementById("win-banner").classList.add("show");
+        markDone("step-memory");
+        game.flags.memory = true;
+        addXP(60, "win", "Archivo completo");
+        addEnergy(10);
+        unlockLogro("archivo");
+        if (moves <= 20) unlockLogro("turbo");
+        checkMissionComplete();
+      }
+    } else {
+      racha = 0;
+      document.getElementById("hud-streak").textContent = "0";
+      addEnergy(-2);
+      lockBoard = true;
+      setTimeout(function(){
+        a.classList.add("wrong"); b.classList.add("wrong");
+      }, 350);
+      setTimeout(function(){
+        a.classList.remove("flipped","wrong"); b.classList.remove("flipped","wrong");
+        a.setAttribute("aria-label","Carta boca abajo"); b.setAttribute("aria-label","Carta boca abajo");
+        lockBoard = false;
+      }, 950);
+    }
+  }
+
+  function renderFichas(){
+    var box = document.getElementById("fichas");
+    box.innerHTML = "";
+    ORDER.forEach(function(key){
+      var p = PROF[key];
+      var div = document.createElement("article");
+      if (unlocked[key]){
+        div.className = "ficha";
+        div.innerHTML =
+          '<div class="ficha-top"><span class="mono" style="background:' + p.color + '">' + p.mono + '</span>' +
+          '<div><div class="sector"></div><h3></h3></div></div>' +
+          '<p class="does"></p>' +
+          '<div class="ruta"><b>Ruta de estudios</b><span class="rd"></span></div>' +
+          '<div class="tags"></div>';
+        div.querySelector(".sector").textContent = p.sector;
+        div.querySelector("h3").textContent = p.name;
+        div.querySelector(".does").textContent = p.does;
+        div.querySelector(".rd").textContent = p.routeDetail;
+        var tags = div.querySelector(".tags");
+        p.skills.forEach(function(s){
+          var t = document.createElement("span"); t.className = "tag"; t.textContent = s; tags.appendChild(t);
+        });
+      } else {
+        div.className = "ficha locked";
+        div.innerHTML =
+          '<div class="ficha-top"><span class="mono" style="background:var(--line);color:var(--ink-faint)">?</span>' +
+          '<div><div class="sector">Ficha bloqueada</div><h3>Profesión por descubrir</h3></div></div>' +
+          '<p class="locked-note">Encuentra su pareja en el memory —la profesión y su ruta de estudios— para desbloquear qué hace, qué se estudia y qué tiene que dársete bien.</p>';
+      }
+      box.appendChild(div);
+    });
+  }
+
+  document.getElementById("btn-restart").addEventListener("click", function(){
+    unlocked = {};
+    buildBoard();
+    updatePlan();
+    board.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  buildBoard();
+
+  /* ============ CAPÍTULO 4: TABS DE RUTAS ============ */
+  var tabs = document.querySelectorAll(".route-tab");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      document.querySelectorAll(".route-panel").forEach(function(pn){ pn.classList.remove("show"); });
+      document.getElementById("panel-" + tab.dataset.route).classList.add("show");
+      if (!routesSeen[tab.dataset.route]){
+        routesSeen[tab.dataset.route] = true;
+        addXP(25, "route-" + tab.dataset.route, "Ruta explorada");
+        addEnergy(4);
+        var seenCount = Object.keys(routesSeen).length;
+        document.getElementById("routes-count").innerHTML = "Has explorado <b>" + seenCount + " de 4</b> rutas" + (seenCount < 4 ? " · cada ruta nueva que abras suma +25 XP" : " · mapa completo");
+        if (seenCount === 4){
+          game.flags.routes = true;
+          unlockLogro("rutas");
+          checkMissionComplete();
+        }
+      }
+      markDone("step-rutas");
+    });
+  });
+
+  /* ============ CAPÍTULO 5: PLAN ============ */
+  function updatePlan(){
+    var fill = document.getElementById("plan-fill");
+    var names = ORDER.filter(function(k){ return unlocked[k]; }).map(function(k){ return PROF[k].name; });
+    if (!myProfile && names.length === 0) return;
+    var html = "";
+    if (myProfile){
+      html += '<p class="fill"><b>Tu perfil:</b> ' + myProfile.name + '. Profesiones que encajan contigo: ' + myProfile.jobs.join(", ") + '.</p>';
+    }
+    if (names.length > 0){
+      html += '<p class="fill"><b>Profesiones que ya conoces por dentro (' + names.length + ' de 8):</b> ' + names.join(", ") + '.</p>';
+    }
+    if (myProfile && names.length > 0){
+      var inter = myProfile.jobs.filter(function(j){ return names.indexOf(j) !== -1; });
+      if (inter.length > 0){
+        html += '<p class="fill"><b>Tu primera candidata:</b> ' + inter[0] + ' — encaja con tu perfil y ya conoces su ruta. Escríbela en una hoja con sus pasos, como el ejemplo de enfermería, y tráela a tutoría.</p>';
+        markDone("step-plan");
+        game.flags.plan = true;
+        addXP(100, "plan", "Plan trazado");
+        addEnergy(10);
+        unlockLogro("plan");
+        checkMissionComplete();
+      } else {
+        html += '<p class="fill"><b>Siguiente paso:</b> busca en el memory las profesiones de tu perfil (' + myProfile.jobs.join(", ") + ') y desbloquea sus fichas: ahí tienes tu primera candidata.</p>';
+      }
+    }
+    fill.innerHTML = html;
+  }
+
+  /* La historia cuenta como leída al llegar al final del capítulo 1 */
+  var historiaDone = false;
+  window.addEventListener("scroll", function(){
+    if (historiaDone) return;
+    var el = document.getElementById("conocete");
+    if (el && el.getBoundingClientRect().top < window.innerHeight * 0.6){
+      historiaDone = true;
+      markDone("step-historia");
+      addXP(50, "historia", "Carta leída");
+      addEnergy(6);
+      unlockLogro("carta");
+    }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
